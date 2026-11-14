@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.5"
+    "version": "1.4.6"
   },
   "plugins": [
     {
@@ -85,6 +85,13 @@
       "description": "Orchestrator for a primary-URL site audit — requires dd-crawl, dd-seo, dd-site-speed, and dd-site-compare installed; v1 runs crawl + SEO + speed into one nested cover dashboard.",
       "category": "qa",
       "tags": ["audit", "orchestrator", "crawl", "seo", "pagespeed", "dashboard"]
+    },
+    {
+      "name": "dd-log-analyzer",
+      "source": "./custom/dd-log-analyzer",
+      "description": "Access-log dashboard — visitors, browsers versus crawlers, status, URLs, referrers, TLS, and optional country/network lookup. Framework report with CSV/JSON downloads.",
+      "category": "qa",
+      "tags": ["access-log", "visitors", "bots", "geo", "goaccess", "bandwidth"]
     }
   ]
 }

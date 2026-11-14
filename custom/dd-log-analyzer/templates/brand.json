@@ -1,0 +1,10 @@
+{
+  "agency_name": "ldnddev, LLC",
+  "agency_kicker": "Access Log",
+  "agency_logo": "/assets/imgs/logo-full-black-text.svg",
+  "agency_logo_dark": "/assets/imgs/logo-full-white-text.svg",
+  "report_title": "Access Log Report",
+  "report_subtitle": "Visitors, crawlers, status codes, and bandwidth from a web server log.",
+  "downloads_note": "CSV and JSON downloads sit next to this file. Keep the folder together so the links work.",
+  "footer_text": "Prepared by © ldnddev, LLC — dd-log-analyzer"
+}
