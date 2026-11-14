@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{REPORT_TITLE}} — {{HOST}}</title>
+  <meta name="description" content="{{REPORT_SUBTITLE}}">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; color: #1c1e21; background: #f9fafb; font: 16px/1.45 Georgia, "Iowan Old Style", serif; }
+    a:not(.dd-button) { color: #1c4f72; text-decoration: underline; text-underline-offset: .15em; }
+    .skip-link { position: absolute; left: .5rem; top: -3rem; z-index: 1000; padding: .4rem .75rem; background: #fff; color: #1c1e21; }
+    .skip-link:focus, .skip-link:focus-visible { top: .5rem; }
+    .dd-g { display: flex; flex-wrap: wrap; }
+    .dd-u-1-1 { flex: 1 1 100%; min-width: 0; }
+    .l-box { padding: .75rem 1rem; }
+    .dd-header, .dd-section, .stat-cards li { background: #fff; }
+    .dd-header { border-bottom: 1px solid #e0e3e7; }
+    .dd-header img { max-height: 48px; width: auto; }
+    .dd-header h1 { font-size: 1.75rem; margin: .4rem 0 .2rem; }
+    .dd-header p, .muted, .detail, .dd-bar-chart__caption { color: #5a5f66; }
+    .detail { font: 13px/1.35 ui-sans-serif, system-ui, sans-serif; margin-top: .2rem; }
+    .dd-section { border: 1px solid #e0e3e7; border-radius: 12px; margin: .75rem; }
+    .dd-section__title { font-size: 1.15rem; margin: 0; }
+    .dd-footer { padding: 1rem 0 2rem; color: #5a5f66; }
+    .stat-cards { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+    .stat-cards li { flex: 1 1 7rem; border: 1px solid #e0e3e7; border-radius: .5rem; padding: .75rem 1rem; }
+    .stat-cards .n { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat-cards .l { font: .72rem/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #5a5f66; }
+    .stat-cards .bad .n { color: #a93226; }
+    .stat-cards .warn .n { color: #b9770e; }
+    .app-summary { margin: 0; }
+    .app-summary__row { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid #e0e3e7; }
+    .app-summary__row:last-child { border-bottom: 0; }
+    .app-summary dt { color: #5a5f66; }
+    .app-summary dd { margin: 0; font-weight: 600; text-align: end; overflow-wrap: anywhere; }
+    .dd-bar-chart { margin: 0 0 1rem; }
+    .dd-bar-chart__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .dd-bar-chart__row { display: grid; grid-template-columns: minmax(6rem, 14rem) minmax(0, 1fr) auto; gap: 8px; align-items: center; font: 14px/1.3 ui-sans-serif, system-ui, sans-serif; }
+    .dd-bar-chart__track { display: block; height: 12px; background: #e0e3e7; border-radius: 999px; overflow: hidden; }
+    .dd-bar-chart__fill { display: block; height: 100%; background: #5a5f66; border-radius: inherit; }
+    .dd-bar-chart__row.-good .dd-bar-chart__fill { background: #1e8449; }
+    .dd-bar-chart__row.-warn .dd-bar-chart__fill { background: #a16209; }
+    .dd-bar-chart__row.-bad .dd-bar-chart__fill { background: #a93226; }
+    .dd-bar-chart__value { font-weight: 650; font-variant-numeric: tabular-nums; }
+    .filter-row { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .75rem; font: 14px/1.3 ui-sans-serif, system-ui, sans-serif; }
+    .filter-row input { width: min(100%, 22rem); min-height: 24px; padding: .45rem .65rem; border-radius: .4rem; border: 1px solid #5a5f66; background: #fff; color: #1c1e21; }
+    .dd-data-table__scroll { overflow-x: auto; max-width: 100%; }
+    .dd-data-table__table { width: 100%; border-collapse: collapse; font: 14px/1.35 ui-sans-serif, system-ui, sans-serif; }
+    .dd-data-table__th, .dd-data-table__td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #e0e3e7; vertical-align: top; }
+    .dd-data-table__th { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #5a5f66; }
+    .dd-data-table__th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: #1c1e21; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .url-cell { overflow-wrap: break-word; word-break: normal; min-width: 14rem; }
+    .dd-data-table__th:not([scope="row"]) { white-space: nowrap; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    ul.-nostyle { list-style: none; margin: 0; padding: 0; }
+    ul.-nostyle li { margin: .35rem 0; }
+    .dd-button { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; min-width: 24px; padding: .55rem .8rem; border: 1px solid #1c1e21; border-radius: 999px; text-decoration: none; color: #1c1e21; font: 14px/1 ui-sans-serif, system-ui, sans-serif; }
+    @media (min-width: 960px) {
+      .dd-u-lg-8-24 { flex: 0 0 32%; max-width: 32%; }
+      .dd-u-lg-16-24 { flex: 1 1 64%; max-width: 68%; }
+      .rail { position: sticky; top: 1rem; align-self: flex-start; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; }
+      body { background: #0f1114; color: #f5f6f7; }
+      a:not(.dd-button) { color: #9fd0ea; }
+      .dd-header, .dd-section, .stat-cards li, .filter-row input { background: #1a1c1f; color: #f5f6f7; }
+      .dd-header, .dd-section, .stat-cards li, .app-summary__row, .dd-data-table__th, .dd-data-table__td { border-color: #2a2d31; }
+      .dd-header p, .muted, .detail, .dd-bar-chart__caption, .stat-cards .l, .app-summary dt, .dd-footer, .dd-data-table__th { color: #9ea3aa; }
+      .dd-data-table__th[scope="row"], .dd-bar-chart__label, .dd-bar-chart__value { color: #f5f6f7; }
+      .dd-bar-chart__track { background: #2a2d31; }
+      .dd-bar-chart__row.-warn .dd-bar-chart__fill { background: #f5c469; }
+      .dd-button { color: #f5f6f7; border-color: #f5f6f7; }
+      .filter-row input { border-color: #9ea3aa; }
+      .skip-link { background: #1a1c1f; color: #f5f6f7; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png" />
+  <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+  <link rel="stylesheet" href="/assets/css/style.min.css">
+  <script src="/assets/js/main.min.js" defer></script>
+  <style>
+    a:not(.dd-button) { text-decoration: underline; text-underline-offset: .15em; }
+    :focus-visible { outline: 2px solid #1c4f72; outline-offset: 2px; }
+    .dd-bar-chart__row.-warn .dd-bar-chart__fill { background: #a16209; }
+    .dd-button { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 24px; min-width: 24px; }
+    .dd-data-table__th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 600; }
+    .panel-grid > .dd-u-1-1 { width: 100%; max-width: 100%; flex: 1 1 100%; }
+    .dd-data-table__scroll { overflow-x: auto; max-width: 100%; }
+    .dd-data-table__table { width: max-content; min-width: 100%; inline-size: max-content; min-inline-size: 100%; }
+    .dd-data-table__th:not([scope="row"]) { white-space: nowrap; }
+    .url-cell { overflow-wrap: break-word; word-break: normal; min-width: 14rem; }
+    @media (prefers-color-scheme: dark) {
+      .dd-bar-chart__row.-warn .dd-bar-chart__fill { background: #f5c469; }
+      :focus-visible { outline-color: #9fd0ea; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="dd-g">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="filter-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <header class="dd-header dd-u-1-1">
+    <div class="dd-header__top">
+      <div class="dd-g">
+        <div class="dd-header__logo dd-u-1-1 l-box">
+          <picture>
+            <source srcset="{{AGENCY_LOGO_DARK}}" media="(prefers-color-scheme: dark)">
+            <img src="{{AGENCY_LOGO}}" alt="{{AGENCY_NAME}} logo" class="dd-img">
+          </picture>
+          <h1>{{REPORT_TITLE}}</h1>
+          <p>{{AGENCY_KICKER}} · {{AGENCY_NAME}} · {{REPORT_SUBTITLE}}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="dd-u-1-1">
+    <div class="dd-g">
+      <aside class="rail dd-u-1-1 dd-u-lg-8-24 l-box" aria-label="Log summary">
+        <section class="dd-section" aria-labelledby="summary-label">
+          <div class="dd-section__content">
+            <h2 class="dd-section__title l-box" id="summary-label">Log summary</h2>
+            <div class="dd-section__items dd-g">
+              <div class="dd-section__item dd-u-1-1 l-box">
+                <dl class="app-summary">
+                  <div class="app-summary__row"><dt>Host</dt><dd>{{HOST}}</dd></div>
+                  <div class="app-summary__row"><dt>Log</dt><dd>{{LOG_FILE}}</dd></div>
+                  <div class="app-summary__row"><dt>Log size</dt><dd>{{LOG_SIZE}}</dd></div>
+                  <div class="app-summary__row"><dt>Span</dt><dd>{{SPAN}}</dd></div>
+                  <div class="app-summary__row"><dt>Parsed</dt><dd>{{REQUESTS}}</dd></div>
+                  <div class="app-summary__row"><dt>Unparsed lines</dt><dd>{{EXCLUDED}}</dd></div>
+                  <div class="app-summary__row"><dt>Geo lookup</dt><dd>{{GEO_STATUS}}</dd></div>
+                  <div class="app-summary__row"><dt>Analyzer time</dt><dd>{{ELAPSED}}</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+        <nav class="dd-section" aria-labelledby="contents-label">
+          <div class="dd-section__content">
+            <h2 class="dd-section__title l-box" id="contents-label">Contents</h2>
+            <div class="dd-section__items dd-g">
+              <div class="dd-section__item dd-u-1-1 l-box">
+                <ul class="-nostyle">{{CONTENTS}}</ul>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="dd-u-1-1 dd-u-lg-16-24">
+        <section class="dd-section" id="overview" tabindex="-1" aria-labelledby="overview-label">
+          <div class="dd-section__content">
+            <h2 class="dd-section__title l-box" id="overview-label">Overall analyzed requests</h2>
+            <div class="dd-section__items dd-g">
+              <div class="dd-section__item dd-u-1-1 l-box">
+                <ul class="stat-cards">
+                  <li><div class="n">{{REQUESTS}}</div><div class="l">Requests</div></li>
+                  <li><div class="n">{{VISITORS}}</div><div class="l">Unique visitors</div></li>
+                  <li><div class="n">{{BANDWIDTH}}</div><div class="l">Bandwidth</div></li>
+                  <li><div class="n">{{VALID}}</div><div class="l">Valid</div></li>
+                  <li class="bad"><div class="n">{{FAILED}}</div><div class="l">Failed</div></li>
+                  <li class="warn"><div class="n">{{NOT_FOUND}}</div><div class="l">Not found</div></li>
+                  <li><div class="n">{{STATIC}}</div><div class="l">Static files</div></li>
+                  <li><div class="n">{{FILES_N}}</div><div class="l">Unique files</div></li>
+                  <li><div class="n">{{REFERRERS}}</div><div class="l">With referrer</div></li>
+                </ul>
+                <p class="muted">A cloud network that sends a normal browser user agent is the pattern to review. Named crawlers and home ISPs are usually left in place. Country is where the network is registered. Percent is the share of all parsed requests. Max time and avg time are seconds, filled when the log records a response time.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {{PANELS}}
+
+        <section class="dd-section" id="downloads" tabindex="-1" aria-labelledby="downloads-label">
+          <div class="dd-section__content">
+            <h2 class="dd-section__title l-box" id="downloads-label">Downloads</h2>
+            <div class="dd-section__items dd-g">
+              <div class="dd-section__item dd-u-1-1 l-box">
+                <p>{{DOWNLOADS_NOTE}}</p>
+              </div>
+              {{DOWNLOAD_LINKS}}
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="dd-footer dd-u-1-1">
+    <div class="dd-g">
+      <div class="dd-footer__copyright dd-u-1-1">
+        <div class="l-box">{{FOOTER_TEXT}}</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function syncScroll(scroll) {
+        if (!scroll) return;
+        var overflows = scroll.scrollWidth > scroll.clientWidth;
+        if (overflows) {
+          if (!scroll.hasAttribute("aria-label")) {
+            scroll.setAttribute("aria-label", scroll.getAttribute("data-label") || "Data table");
+          }
+          scroll.setAttribute("tabindex", "0");
+          scroll.setAttribute("role", "region");
+        } else {
+          scroll.removeAttribute("tabindex");
+          scroll.removeAttribute("role");
+          if (scroll.getAttribute("data-label")) scroll.removeAttribute("aria-label");
+        }
+      }
+      function syncAll() {
+        document.querySelectorAll(".dd-data-table__scroll").forEach(syncScroll);
+      }
+      document.addEventListener("DOMContentLoaded", syncAll);
+      window.addEventListener("resize", syncAll);
+
+      var input = document.getElementById("ip-filter");
+      var table = document.getElementById("visitors-table");
+      var status = document.getElementById("filter-status");
+      if (!input || !table || !status) return;
+      var tbody = table.querySelector("tbody");
+      input.addEventListener("input", function () {
+        var q = input.value.toLowerCase().trim();
+        var shown = 0;
+        var total = tbody.rows.length;
+        Array.prototype.forEach.call(tbody.rows, function (tr) {
+          var match = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+          tr.hidden = !match;
+          if (match) shown++;
+        });
+        status.textContent = q ? ("Showing " + shown + " of " + total + " visitors") : "";
+      });
+    })();
+  </script>
+</body>
+</html>

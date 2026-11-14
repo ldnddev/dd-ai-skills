@@ -1,0 +1,12 @@
+{
+  "name": "dd-log-analyzer",
+  "version": "1.0.0",
+  "description": "Access-log dashboard — visitors, browsers vs crawlers, status, URLs, referrers, TLS, and optional country/network lookup. Framework report with CSV/JSON downloads.",
+  "license": "MIT",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "keywords": ["access-log", "visitors", "bots", "geo", "goaccess", "bandwidth"],
+  "skills": ["./skills/dd-log-analyzer"]
+}

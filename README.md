@@ -17,6 +17,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-site-speed](custom/dd-site-speed-audit/) | `dd-site-speed` | Page speed / Core Web Vitals depth (PSI lab + field) + dashboard + task list | — |
 | [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — |
 | [dd-aws](custom/dd-aws/) | `dd-aws` | Update + deploy WordPress/Drupal sites on AWS (EC2/RDS/CloudFront) | — |
+| [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — |
 
 ## Install
 
@@ -57,6 +58,7 @@ bash custom/dd-site-compare-audit/install.sh # → ~/.codex/skills/dd-site-compa
 bash custom/dd-site-speed-audit/install.sh   # → ~/.codex/skills/dd-site-speed/
 bash custom/dd-aws/install.sh                # → ~/.codex/skills/dd-aws/
 bash custom/dd-audit/install.sh              # → ~/.codex/skills/dd-audit/
+bash custom/dd-log-analyzer/install.sh       # → ~/.codex/skills/dd-log-analyzer/
 ```
 
 Override install root with `CODEX_HOME=/path` env var.
@@ -82,7 +84,8 @@ dd-ai-skills/
     ├── dd-seo-audit/
     ├── dd-vreg-audit/
     ├── dd-site-compare-audit/
-    └── dd-aws/
+    ├── dd-aws/
+    └── dd-log-analyzer/
 ```
 
 ## How a plugin is wired
