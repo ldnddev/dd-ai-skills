@@ -22,10 +22,10 @@ This skill does not crawl or request the live site. That is **dd-crawl**.
 1. Confirm the log path. Combined format and the SiteGround extended format
    (TLS and timing after the user agent) are both accepted. `.gz` is accepted.
    Blank lines are ignored.
-2. Run the script. Geo lookup is on by default when there are 150 or fewer
-   unique IPs. It sends those addresses to ip-api.com over HTTP. Tell the user
-   that before using `--geo` on a larger log. Use `--no-geo` when they only
-   want the local parse.
+2. Run the script. Geo lookup is **off by default**. Pass `--geo` only after
+   telling the user that unique IP addresses will be sent to ip-api.com over
+   unencrypted HTTP (the free tier has no HTTPS). `--no-geo` is accepted and
+   does nothing, because lookup is already off.
 
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/run_log_analyzer.py /path/to/access.log
@@ -66,9 +66,9 @@ referrer URLs, and UTM campaigns.
 | Flag | Default | Purpose |
 |------|---------|---------|
 | `--top` | 15 | Rows shown per panel. Charts show 8. |
-| `--no-geo` | off | Skip the ip-api.com lookup |
-| `--geo` | auto at ≤150 IPs | Force the lookup |
-| `--geo-auto-max` | 150 | Threshold for the automatic lookup |
+| `--geo` | off | Opt in to the ip-api.com lookup (HTTP; free tier has no HTTPS) |
+| `--no-geo` | no-op | Accepted for compatibility; lookup is already off |
+| `--geo-auto-max` | ignored | Deprecated; automatic lookup was removed |
 | `--output-dir` | `web/<host>-log-<date>/` | Output directory. Date is the log's end day. |
 
 ## Rules for agents

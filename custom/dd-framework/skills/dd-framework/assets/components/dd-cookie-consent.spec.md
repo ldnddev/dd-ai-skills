@@ -3,6 +3,9 @@
 ## Purpose
 Google tracking consent banner with accept/decline controls. Drives `gtag('consent', ...)` updates.
 
+## Google Tag Manager ID
+Set the real container ID in `assets/source/js/components/_dd_cookie_consent.js` (`DD_GTM_CONTAINER_ID`). The shipped value is the placeholder `GTM-XXXXXXX`. The script must not load GTM while that placeholder is unchanged.
+
 ## Context
 - **Standalone.** Typically rendered at end of `<body>` and shown via JS after checking stored consent state.
 - Requires accompanying JS: `handleCookieConsent(action)` to persist choice and `dd_cookie_consent()` to refresh tracking state.

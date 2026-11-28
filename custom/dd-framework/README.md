@@ -112,3 +112,7 @@ lando grunt build       # full build
 lando grunt dev         # dev build with watch
 lando grunt sync        # sync assets to web/
 ```
+
+## Google Tag Manager
+
+`dd-cookie-consent` ships a placeholder container ID `GTM-XXXXXXX` in `skills/dd-framework/assets/source/js/components/_dd_cookie_consent.js` (`DD_GTM_CONTAINER_ID`). Replace that constant with your real `GTM-…` ID before shipping a site. While the placeholder is unchanged, the script does not load Google Tag Manager.

@@ -1,6 +1,6 @@
 {
   "name": "dd-log-analyzer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Access-log dashboard — visitors, browsers vs crawlers, status, URLs, referrers, TLS, and optional country/network lookup. Framework report with CSV/JSON downloads.",
   "license": "MIT",
   "author": {
