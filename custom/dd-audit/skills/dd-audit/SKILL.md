@@ -1,5 +1,6 @@
 ---
 name: dd-audit
+owner: Leif Oracle
 description: >
   Orchestrate a primary-URL site audit by invoking installed dd-crawl, dd-seo,
   and dd-site-speed skills into one nested folder with a cover dashboard.

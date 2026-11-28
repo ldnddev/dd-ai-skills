@@ -1,5 +1,6 @@
 ---
 name: dd-blogs
+owner: Freyja Quill
 description: Generate a complete drop-in blog post for ldnddev.com from a guided Q&A intake. Produces index.html (head + body + ld+json), hero images or prompts, social.md (3 X + 3 LinkedIn), and sitemap entry. Apply ldnddev brand tone (60% professional / 20% conversational / 20% personality). Use for all blog writing tasks — new posts, scheduled cron generation, draft revisions.
 ---
 
