@@ -20,7 +20,7 @@ Testimonial quotation with attribution (person photo, name, title) and structure
 | `title` | string | — | Job title / role. Rendered with leading comma. |
 | `image_src` | string (URL) | — | Person photo. |
 | `image_alt` | string | `name` | Alt text. Defaults to person name if photo. |
-| `icon_class` | string | `fa-regular fa-message-quote` | Font Awesome icon class for decorative quote glyph. |
+| `icon_class` | string | `ri-chat-quote-line` | Remix Icon class for decorative quote glyph (`ri-*-line` / `ri-*-fill`). |
 | `sal` | string | `fade` | SAL animation. |
 | `emit_jsonld` | boolean | `true` | Whether to render the JSON-LD script. Disable when site centralizes structured data. |
 | `cite_url` | string (URL) | — | Source URL for the quotation. Renders as `cite` attribute on `<blockquote>`. |
@@ -32,7 +32,7 @@ None.
 ```html
 <blockquote class="dd-blockquote" {% if cite_url %}cite="{cite_url}"{% endif %}>
   <div class="dd-blockquote__content dd-g" data-sal="{sal}">
-    <div class="dd-blockquote__icon" aria-hidden="true"><i class="{icon_class}"></i></div>
+    <div class="dd-blockquote__icon" aria-hidden="true"><i class="{icon_class}" aria-hidden="true"></i></div>
     <div class="dd-blockquote__person dd-g l-box">
       {% if image_src %}
       <div class="dd-blockquote__image">
@@ -66,7 +66,7 @@ See `dd-blockquote.html`.
 **WCAG criteria touched:** 1.1.1, 1.3.1, 1.4.3, 2.4.4.
 
 - `<blockquote>` is the semantic root — SR announces "quote".
-- Decorative icon `<i>` should carry `aria-hidden="true"` AND no interactive children. Font Awesome glyphs without text equivalent are invisible to AT — that's correct for decoration.
+- Decorative icon `<i>` should carry `aria-hidden="true"` AND no interactive children. Remix Icon glyphs without text equivalent are invisible to AT — that's correct for decoration.
 - Person photo `alt` defaults to the name. If photo is purely decorative beside an already-named person, `alt=""` is acceptable.
 - Quote text contrast ≥ 4.5:1 against surface.
 - If the quoted person has a citation URL, add `<cite><a href="...">{name}</a></cite>` and a `cite="..."` attribute on `<blockquote>`.
@@ -82,7 +82,7 @@ See `dd-blockquote.html`.
 
 ## JS hooks
 - `data-sal="fade"` — SAL scroll-in. Honor `prefers-reduced-motion`.
-- Font Awesome library required for icon (loaded once globally).
+- Remix Icon stylesheet required for icon (`vendors/remixicon/remixicon.css`, loaded once globally; see `references/Icons.md`).
 
 ## Example params
 ```json
@@ -102,7 +102,7 @@ See `dd-blockquote.html`.
 ```twig
 <blockquote class="dd-blockquote">
   <div class="dd-blockquote__content dd-g" data-sal="{{ sal|default('fade') }}">
-    <div class="dd-blockquote__icon" aria-hidden="true"><i class="{{ icon_class|default('fa-regular fa-message-quote') }}"></i></div>
+    <div class="dd-blockquote__icon" aria-hidden="true"><i class="{{ icon_class|default('ri-chat-quote-line') }}" aria-hidden="true"></i></div>
     <div class="dd-blockquote__person dd-g l-box">
       {% if image_src %}<div class="dd-blockquote__image"><img src="{{ image_src }}" alt="{{ image_alt|default(name) }}" /></div>{% endif %}
       <div class="dd-blockquote__name-title">

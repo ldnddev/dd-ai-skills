@@ -47,7 +47,7 @@ None — the header renders with whatever sub-parts the page needs.
       <div class="dd-header__navigation navigation -main-menu dd-u-1-1 dd-u-lg-16-24 -y-center">
         <nav id="primary-nav" aria-label="{nav_label}">
           <!-- Close is an action button: NO aria-expanded. Glyph is a child, aria-hidden. -->
-          <button class="dd-menu__close" aria-controls="primary-nav"><i class="fa-regular fa-times" aria-hidden="true"></i><span class="visually-hidden">Close menu</span></button>
+          <button class="dd-menu__close" aria-controls="primary-nav"><i class="ri-close-line" aria-hidden="true"></i><span class="visually-hidden">Close menu</span></button>
           <ul class="menu">
             <li class="menu-item"><a href="/" class="navigation__link">Home</a></li>
             <!-- repeat per nav item -->
@@ -56,7 +56,7 @@ None — the header renders with whatever sub-parts the page needs.
       </div>
       <div class="dd-header__menu-icon dd-u-3-24 -y-center -x-center">
         <!-- Toggle owns the disclosure state. Resting (mobile) = collapsed. -->
-        <button class="dd-menu__toggle" aria-expanded="false" aria-controls="primary-nav"><i class="fa-regular fa-bars" aria-hidden="true"></i><span class="visually-hidden">Menu</span></button>
+        <button class="dd-menu__toggle" aria-expanded="false" aria-controls="primary-nav"><i class="ri-menu-line" aria-hidden="true"></i><span class="visually-hidden">Menu</span></button>
       </div>
     </div>
   </div>
@@ -70,7 +70,7 @@ See `dd-header.html`.
 - **`<header>` is the `banner` landmark** when it is a direct child of `<body>` (not nested inside `<main>`/`<article>`/`<section>`). Do not add `role="banner"` explicitly.
 - **Name the `<nav>`.** When a page has more than one navigation landmark (header + footer), each `<nav>` must have a distinct accessible name (`aria-label` / `aria-labelledby`). Header nav → "Primary".
 - **Icon-only buttons must keep a visually-hidden text label** as the accessible name (`<span class="visually-hidden">…</span>`). Never remove it (2.5.3 / 4.1.2).
-- **The icon glyph must be a separate child element with `aria-hidden="true"`** (e.g. `<i class="fa-regular fa-bars" aria-hidden="true"></i>`). Do NOT put the `fa-*` classes on the `<button>` itself — FontAwesome injects the glyph as `::before` pseudo-content, which some AT (notably VoiceOver) append to the accessible name, so the button announces the label plus a stray glyph. You cannot fix that by hiding the button.
+- **The icon glyph must be a separate child element with `aria-hidden="true"`** (e.g. `<i class="ri-menu-line" aria-hidden="true"></i>`). Do NOT put the `ri-*` classes on the `<button>` itself — the Remix Icon font injects the glyph as `::before` pseudo-content, which some AT (notably VoiceOver) append to the accessible name, so the button announces the label plus a stray glyph. You cannot fix that by hiding the button.
 - **`aria-expanded` lives ONLY on `.dd-menu__toggle`** — `false` when collapsed, flipped to `true` by the framework JS on open. The `.dd-menu__close` button must NOT carry `aria-expanded`; it is a plain action button (optionally `aria-controls="primary-nav"`). Two controls reporting state for one region is contradictory.
 - **`aria-controls` on the toggle references the nav's `id`** (`primary-nav`), which is required and must be unique on the page.
 - **Resting state + focus (JS contract):** on load (mobile) the nav is collapsed and the toggle is `aria-expanded="false"`; opening moves focus into the nav (Close button), closing (or `Esc`) returns focus to the toggle. On desktop the nav is always visible and the toggle/close are hidden.
