@@ -1,3 +1,21 @@
+// Swap Remix Icon classes on the icon glyph (<i>) inside a toggle button.
+// Never put ri-* classes on the <button> itself: that would render a second glyph via ::before.
+function dd_swap_icon(button, from_class, to_class) {
+  const icon = button ? button.querySelector('i') : null;
+  if (icon) {
+    icon.classList.remove(from_class);
+    icon.classList.add(to_class);
+  }
+}
+
+function dd_toggle_icon(button, class_a, class_b) {
+  const icon = button ? button.querySelector('i') : null;
+  if (icon) {
+    icon.classList.toggle(class_a);
+    icon.classList.toggle(class_b);
+  }
+}
+
 function dd_navigation() {
 
     const menu_toggle = document.querySelector('.dd-menu__toggle');
@@ -6,15 +24,13 @@ function dd_navigation() {
 
     if (menu_toggle) {
       menu_toggle.addEventListener('click', () => {
-        // Toggle the -active class on the button itself
-        menu_toggle.classList.toggle('ri-menu-line');
-        menu_toggle.classList.toggle('ri-close-line');
+        // Swap the icon glyph inside the button
+        dd_toggle_icon(menu_toggle, 'ri-menu-line', 'ri-close-line');
         // Toggle the -active class on the main menu div
         main_menu.classList.toggle('-active');
         // Force close search
         // Toggle the -active class on the search element
-        document.querySelector('.dd-search__toggle').classList.remove('ri-close-line');
-        document.querySelector('.dd-search__toggle').classList.add('ri-search-line');
+        dd_swap_icon(document.querySelector('.dd-search__toggle'), 'ri-close-line', 'ri-search-line');
         document.querySelector('.dd-search').classList.remove('-active');
       });
     }
@@ -22,9 +38,8 @@ function dd_navigation() {
     if (menu_close) {
       // Used if there is a close button as part of the menu when open on mobile
       menu_close.addEventListener('click', () => {
-        // Toggle the -active class on the button itself
-        menu_toggle.classList.toggle('ri-close-line');
-        menu_toggle.classList.toggle('ri-menu-line');
+        // Swap the icon glyph inside the button
+        dd_toggle_icon(menu_toggle, 'ri-close-line', 'ri-menu-line');
         // Toggle the -active class on the main menu div
         main_menu.classList.toggle('-active');
       });
