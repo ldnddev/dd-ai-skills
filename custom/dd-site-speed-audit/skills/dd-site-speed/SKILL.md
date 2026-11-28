@@ -1,5 +1,6 @@
 ---
 name: dd-site-speed
+owner: Leif Oracle
 description: >
   Page speed and Core Web Vitals audits powered by Google PageSpeed Insights
   (mobile + desktop lab and field data), stack-aware optimization

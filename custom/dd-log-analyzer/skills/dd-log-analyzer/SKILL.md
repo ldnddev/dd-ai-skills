@@ -1,5 +1,6 @@
 ---
 name: dd-log-analyzer
+owner: Leif Oracle
 description: >
   Analyze web server access logs into an ldnddev Framework dashboard of
   visitors, browsers versus crawlers, status codes, URLs, referrers, TLS,

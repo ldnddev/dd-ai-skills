@@ -1,5 +1,6 @@
 ---
 name: dd-a11y
+owner: Vor Loom
 description: >
   WCAG 2.2 accessibility audit for single-page or multi-page web reviews using
   Playwright and @axe-core/playwright. Generates client deliverables

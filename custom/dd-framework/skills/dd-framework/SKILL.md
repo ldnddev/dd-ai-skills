@@ -1,5 +1,6 @@
 ---
 name: dd-framework
+owner: Sten Forge
 description: Source of truth for the ldnddev Framework component system. Provides canonical component contracts (required/optional params, BEM classes, WCAG 2.2 AA accessibility rules, design tokens) plus a Python helper CLI for listing, fetching, and validating components. Consumed by AI agents and other skills (dd-blogs, page-builders) to author static HTML, Drupal Twig, or WordPress block markup that uses dd-framework components correctly. This skill does not render — render is the consumer CMS's job.
 license: MIT
 metadata:

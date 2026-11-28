@@ -1,5 +1,6 @@
 ---
 name: dd-site-compare
+owner: Leif Oracle
 description: >
   Generate HTML dashboards that compare multiple websites by URL, HTTP status,
   response time, page size, total load size, resource counts, largest item, trackers, title,

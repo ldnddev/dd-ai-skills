@@ -1,5 +1,6 @@
 ---
 name: dd-designmd
+owner: Vor Loom
 description: >
   Use when the user provides a website URL (or list of URLs) and wants a semantic
   design system extracted, design tokens documented, a Design System Lead analysis,

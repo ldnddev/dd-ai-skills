@@ -1,5 +1,6 @@
 ---
 name: dd-vreg
+owner: Vor Loom
 description: Capture desktop and mobile screenshots for two websites, compare matching pages with pixelmatch, bucket findings by severity (Critical / Warning / Pass), and write a client bundle (templated dashboard, DOCX, CSV, Action Plan, Markdown summary, metrics JSON). Use when the user pastes a spec with a #Project_Name line, two URLs, and one or more page paths.
 ---
 

@@ -66,13 +66,6 @@
       "tags": ["compare", "competitive-analysis", "dashboard", "websites"]
     },
     {
-      "name": "dd-aws",
-      "source": "./custom/dd-aws",
-      "description": "Update, deploy, and maintain WordPress + Drupal sites on AWS (EC2/RDS/CloudFront) — access-aware per-site registry, Bitbucket Pipelines deploys, Lando local-first.",
-      "category": "devops",
-      "tags": ["aws", "ec2", "rds", "ssm", "cloudfront", "drupal", "wordpress"]
-    },
-    {
       "name": "dd-site-speed",
       "source": "./custom/dd-site-speed-audit",
       "description": "Page speed and Core Web Vitals audit — Google PageSpeed Insights (mobile + desktop), What/Why/How issue insights, stack-aware recommendations, branded dashboard + MD/DOCX/CSV task list.",

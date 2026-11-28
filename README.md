@@ -4,20 +4,19 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 
 ## What's in here
 
-| Plugin | Skill name | Purpose | Deps |
-|---|---|---|---|
-| [dd-crawl](custom/dd-crawl-audit/) | `dd-crawl` | Whole-site URL map and HTTP fate (404s, redirects, chrome) | — |
-| [dd-designmd](custom/dd-designmd/) | `dd-designmd` | Semantic design system from URL → `{domain}-design.md` + tokens | — |
-| [dd-a11y](custom/dd-a11y-audit/) | `dd-a11y` | WCAG 2.2 accessibility audit (Playwright + axe-core), single + multi-page | npm |
-| [dd-blogs](custom/dd-blogs/) | `dd-blogs` | ldnddev brand-tone blog copywriting + deliverables | — |
-| [dd-framework](custom/dd-framework/) | `dd-framework` | ldnddev Framework component authoring (`dd-hero`, `dd-card`, etc.) | — |
-| [dd-seo](custom/dd-seo-audit/) | `dd-seo` | SEO audits: on-page, technical, content, schema, GEO/AEO (not a speed or crawl product) | python |
-| [dd-vreg](custom/dd-vreg-audit/) | `dd-vreg` | Two-site screenshot diff reporter (Playwright + pixelmatch) | npm |
-| [dd-site-compare](custom/dd-site-compare-audit/) | `dd-site-compare` | Multi-site homepage competitive comparison (positioning, conversion, cheap tech/size columns) | — |
-| [dd-site-speed](custom/dd-site-speed-audit/) | `dd-site-speed` | Page speed / Core Web Vitals depth (PSI lab + field) + dashboard + task list | — |
-| [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — |
-| [dd-aws](custom/dd-aws/) | `dd-aws` | Update + deploy WordPress/Drupal sites on AWS (EC2/RDS/CloudFront) | — |
-| [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — |
+| Plugin | Skill name | Purpose | Deps | Owner |
+|---|---|---|---|---|
+| [dd-crawl](custom/dd-crawl-audit/) | `dd-crawl` | Whole-site URL map and HTTP fate (404s, redirects, chrome) | — | Leif Oracle |
+| [dd-designmd](custom/dd-designmd/) | `dd-designmd` | Semantic design system from URL → `{domain}-design.md` + tokens | — | Vor Loom |
+| [dd-a11y](custom/dd-a11y-audit/) | `dd-a11y` | WCAG 2.2 accessibility audit (Playwright + axe-core), single + multi-page | npm | Vor Loom |
+| [dd-blogs](custom/dd-blogs/) | `dd-blogs` | ldnddev brand-tone blog copywriting + deliverables | — | Freyja Quill (pending a dd_siteforge rewrite) |
+| [dd-framework](custom/dd-framework/) | `dd-framework` | ldnddev Framework component authoring (`dd-hero`, `dd-card`, etc.) | — | Sten Forge |
+| [dd-seo](custom/dd-seo-audit/) | `dd-seo` | SEO audits: on-page, technical, content, schema, GEO/AEO (not a speed or crawl product) | python | Leif Oracle |
+| [dd-vreg](custom/dd-vreg-audit/) | `dd-vreg` | Two-site screenshot diff reporter (Playwright + pixelmatch) | npm | Vor Loom |
+| [dd-site-compare](custom/dd-site-compare-audit/) | `dd-site-compare` | Multi-site homepage competitive comparison (positioning, conversion, cheap tech/size columns) | — | Leif Oracle |
+| [dd-site-speed](custom/dd-site-speed-audit/) | `dd-site-speed` | Page speed / Core Web Vitals depth (PSI lab + field) + dashboard + task list | — | Leif Oracle |
+| [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — | Leif Oracle |
+| [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — | Leif Oracle |
 
 ## Install
 
@@ -56,7 +55,6 @@ bash custom/dd-seo-audit/install.sh          # → ~/.codex/skills/dd-seo/
 bash custom/dd-vreg-audit/install.sh         # → ~/.codex/skills/dd-vreg/
 bash custom/dd-site-compare-audit/install.sh # → ~/.codex/skills/dd-site-compare/
 bash custom/dd-site-speed-audit/install.sh   # → ~/.codex/skills/dd-site-speed/
-bash custom/dd-aws/install.sh                # → ~/.codex/skills/dd-aws/
 bash custom/dd-audit/install.sh              # → ~/.codex/skills/dd-audit/
 bash custom/dd-log-analyzer/install.sh       # → ~/.codex/skills/dd-log-analyzer/
 ```
@@ -84,7 +82,6 @@ dd-ai-skills/
     ├── dd-seo-audit/
     ├── dd-vreg-audit/
     ├── dd-site-compare-audit/
-    ├── dd-aws/
     └── dd-log-analyzer/
 ```
 
