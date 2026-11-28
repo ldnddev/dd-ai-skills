@@ -8,16 +8,34 @@ Usage:
     python capture_screenshot.py https://example.com --output screenshots/
 """
 
+from __future__ import annotations
+
 import argparse
-import os
 import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
-try:
-    from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
-except ImportError:
-    print("Error: playwright required. Install with: pip install playwright && playwright install chromium")
-    sys.exit(1)
+def resolve_contained_output_dir(output: str, cwd: Path | None = None) -> Path:
+    """Resolve an output directory and require it to stay inside cwd.
+
+    Symlinks are resolved. Paths under the home directory are not allowed
+    unless they also sit inside cwd.
+    """
+    base = (cwd or Path.cwd()).resolve()
+    raw = Path(output).expanduser()
+    resolved = raw.resolve() if raw.is_absolute() else (base / raw).resolve()
+    if not resolved.is_relative_to(base):
+        raise ValueError("Output path must be within the current working directory")
+    return resolved
+
+
+def _playwright():
+    try:
+        from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+    except ImportError:
+        print("Error: playwright required. Install with: pip install playwright && playwright install chromium")
+        sys.exit(1)
+    return sync_playwright, PlaywrightTimeout
 
 
 VIEWPORTS = {
@@ -62,6 +80,8 @@ def capture_screenshot(
 
     vp = VIEWPORTS[viewport]
 
+    sync_playwright, PlaywrightTimeout = _playwright()
+
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -102,16 +122,14 @@ def main():
 
     args = parser.parse_args()
 
-    # Sanitize output path — prevent directory traversal
-    output_dir = os.path.realpath(args.output)
-    cwd = os.getcwd()
-    home = os.path.expanduser("~")
-    if not (output_dir.startswith(cwd) or output_dir.startswith(home)):
-        print("Error: Output path must be within current directory or home directory", file=sys.stderr)
+    try:
+        output_dir = resolve_contained_output_dir(args.output)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)
 
     # Create output directory
-    os.makedirs(args.output, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     # Generate filename from URL
     parsed = urlparse(args.url)
@@ -121,7 +139,7 @@ def main():
 
     for viewport in viewports:
         filename = f"{base_name}_{viewport}.png"
-        output_path = os.path.join(args.output, filename)
+        output_path = str(output_dir / filename)
 
         print(f"Capturing {viewport} screenshot...")
         result = capture_screenshot(

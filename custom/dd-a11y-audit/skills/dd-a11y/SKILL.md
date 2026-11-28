@@ -76,9 +76,9 @@ Optional: `--screenshot-cap N`, `--annotated-pages N` (only the N worst pages; d
 ## Notes
 
 - Default scan is **WCAG 2.2 Level AA**. Pass `--level A` or `--level AAA` to override. The axe tag set for each level lives in `scripts/axe_audit.py` (`wcag_tags`). Do not pass a different tag list.
-- Before every audit, `axe_audit.py --prepare-axe` installs the npm `latest` dist-tags of `axe-core` and `@axe-core/playwright` into `.axe-runtime/` and the scan loads that copy. Do not pin an older axe-core or skip prepare.
+- Audits use the exact `axe-core` and `@axe-core/playwright` versions pinned in `package.json` / `package-lock.json`. They do not contact the npm registry by default. `axe_audit.py --prepare-axe` reports those pins. Opt in to an npm `latest` refresh with `--update-axe` or `DD_A11Y_UPDATE_AXE=1`.
 - The HTML dashboard does not animate. Do not add `data-sal`, `data-sal-delay`, `data-sal-duration`, or `data-sal-easing` to it.
-- Node deps (`playwright`, `@axe-core/playwright`) and Chromium are installed by the plugin postinstall step. The scan still refreshes axe-core at run time.
+- Node deps (`playwright`, `@axe-core/playwright`) and Chromium are installed by the plugin postinstall step. The scan uses the pinned axe-core unless you pass `--update-axe`.
 - If Chromium fails to launch, the runner emits a structured JSON error with `missing_dependencies` and `install_commands`. Document blocked checks as environment limitations.
 - Screenshot capture runs after axe via `capture_a11y_screenshots.py` (best-effort; failures do not block the report).
 - The numeric score is the share of axe rules that passed. It is not a WCAG conformance claim. Do not describe a score as "AA compliant".

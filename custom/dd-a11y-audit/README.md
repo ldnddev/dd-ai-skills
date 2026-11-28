@@ -62,7 +62,7 @@ Screenshot behavior is the table in `skills/dd-a11y/SKILL.md`. Light mode crops 
 
 `hooks/a11y-enforce-edit.sh` blocks `Edit`/`Write` on UI files (`.jsx`, `.tsx`, `.vue`, `.svelte`, `.html`, `.css`, etc.) until `accessibility-agents:accessibility-lead` subagent runs in the same session. `hooks/a11y-mark-reviewed.sh` clears the block via a `/tmp` session marker.
 
-The default scan is WCAG 2.2 Level AA. Each run installs the npm `latest` `axe-core` and `@axe-core/playwright` into `.axe-runtime/` before testing. The HTML dashboard does not use SAL or other animation.
+The default scan is WCAG 2.2 Level AA. Each run uses the exact `axe-core` and `@axe-core/playwright` versions pinned in `package.json` / `package-lock.json`. Pass `--update-axe` (or set `DD_A11Y_UPDATE_AXE=1`) only when you want to refresh to npm `latest`. The HTML dashboard does not use SAL or other animation.
 
 ## Caveats
 

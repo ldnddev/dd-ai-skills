@@ -8,8 +8,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from unittest import mock
+
 from generate_dashboard import write_bundle
 from parse_log import build_report, classify_ua, parse_ts
+from run_log_analyzer import main, parse_args
 
 SITEGROUND = (
     '203.0.113.10 example.com - [14/Nov/2026:02:58:34 +0000] '
@@ -113,6 +116,56 @@ class TestDashboard(unittest.TestCase):
             self.assertIn('class="dd-g panel-grid"', text)
             self.assertNotIn('class="dd-u-1-1 dd-u-lg-12-24"', text)
             self.assertIn('data-label="Visitor IPs, scrollable"', text)
+
+
+class TestGeoDefault(unittest.TestCase):
+    def test_cli_default_is_off(self):
+        args = parse_args(["access.log"])
+        self.assertFalse(args.geo)
+        self.assertFalse(args.no_geo)
+
+    def test_default_run_does_not_call_lookup(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            log = tmp / "access.log"
+            log.write_text(BROWSER, encoding="utf-8")
+            with mock.patch("run_log_analyzer.lookup_ips") as lookup:
+                rc = main([str(log), "--output-dir", str(tmp / "out")])
+            self.assertEqual(rc, 0)
+            lookup.assert_not_called()
+
+    def test_no_geo_is_compatible_noop(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            log = tmp / "access.log"
+            log.write_text(BROWSER, encoding="utf-8")
+            with mock.patch("run_log_analyzer.lookup_ips") as lookup:
+                rc = main([str(log), "--no-geo", "--output-dir", str(tmp / "out")])
+            self.assertEqual(rc, 0)
+            lookup.assert_not_called()
+
+    def test_geo_flag_opts_in(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            log = tmp / "access.log"
+            log.write_text(BROWSER, encoding="utf-8")
+            stub = {"198.51.100.4": {"country": "Testland", "as": "AS0"}}
+            with mock.patch("run_log_analyzer.lookup_ips", return_value=stub) as lookup:
+                rc = main([str(log), "--geo", "--output-dir", str(tmp / "out")])
+            self.assertEqual(rc, 0)
+            lookup.assert_called_once()
+
+    def test_help_documents_cleartext_http(self):
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with self.assertRaises(SystemExit):
+            with redirect_stdout(buf):
+                parse_args(["--help"])
+        text = buf.getvalue()
+        self.assertIn("unencrypted HTTP", text)
+        self.assertIn("no HTTPS", text)
+
 
 
 if __name__ == "__main__":
