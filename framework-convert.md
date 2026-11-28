@@ -139,7 +139,7 @@ These are the findings from three accessibility-lead passes. Treat as a checklis
 
 **Icon-only controls**
 - Keep a `visually-hidden` text label (the accessible name).
-- The icon glyph must be a **child** element with `aria-hidden="true"` (`<i class="fa-…" aria-hidden="true"></i>`). Never put `fa-*` on the `<button>` itself — the pseudo-element glyph leaks into the name (VoiceOver).
+- The icon glyph must be a **child** element with `aria-hidden="true"` (`<i class="ri-…" aria-hidden="true"></i>`). Never put `ri-*` on the `<button>` itself — the pseudo-element glyph leaks into the name (VoiceOver).
 - Disclosure state (`aria-expanded`) lives on **exactly one** control (the toggle); `aria-controls` references the controlled element's unique `id`. A "Close" button is a plain action — no `aria-expanded`.
 
 **dd-score-ring**

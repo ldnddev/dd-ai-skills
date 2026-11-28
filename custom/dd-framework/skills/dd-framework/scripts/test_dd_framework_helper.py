@@ -285,3 +285,37 @@ def test_validate_dd_section_with_aria_label_is_clean(tmp_path: Path):
     assert r.returncode == 0
     out = json.loads(r.stdout)
     assert out["warnings"] == 0
+
+
+# ---------- icons (Remix Icon) ----------
+
+def test_validate_remix_icon_hidden_is_clean(tmp_path: Path):
+    f = tmp_path / "icon-ok.html"
+    f.write_text('<button type="button"><i class="ri-menu-line" aria-hidden="true"></i><span class="visually-hidden">Menu</span></button>')
+    r = run("validate", str(f))
+    assert r.returncode == 0, r.stdout
+    assert json.loads(r.stdout)["errors"] == 0
+
+
+def test_validate_remix_icon_without_aria_hidden_errors(tmp_path: Path):
+    f = tmp_path / "icon-bad.html"
+    f.write_text('<button type="button"><i class="ri-menu-line"></i></button>')
+    r = run("validate", str(f))
+    assert r.returncode == 1
+    assert any("aria-hidden" in x["message"] for x in json.loads(r.stdout)["findings"])
+
+
+def test_validate_remix_icon_labelled_image_is_clean(tmp_path: Path):
+    f = tmp_path / "icon-img.html"
+    f.write_text('<i class="ri-information-fill" role="img" aria-label="Information"></i>')
+    r = run("validate", str(f))
+    assert r.returncode == 0, r.stdout
+
+
+@pytest.mark.parametrize("cls", ["fa-solid fa-bars", "fa-regular fa-times", "fa fa-play", "fas fa-home", "fa-brands fa-facebook"])
+def test_validate_font_awesome_classes_error(tmp_path: Path, cls: str):
+    f = tmp_path / "fa.html"
+    f.write_text(f'<i class="{cls}" aria-hidden="true"></i>')
+    r = run("validate", str(f))
+    assert r.returncode == 1
+    assert any("Font Awesome" in x["message"] for x in json.loads(r.stdout)["findings"])

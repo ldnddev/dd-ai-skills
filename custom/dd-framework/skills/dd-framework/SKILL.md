@@ -136,6 +136,15 @@ Full token map in `references/Agent-UI-Colors.md` and `references/Agent-UI-Theme
 
 Per-component WCAG criteria are listed in each spec's Accessibility section.
 
+## Icons (Remix Icon)
+
+Icons are the [Remix Icon](https://remixicon.com) font, pinned at 4.8.0 (Apache 2.0) and vendored in `assets/source/vendors/remixicon/`. It is the only icon font.
+
+- Markup: `<i class="ri-menu-line" aria-hidden="true"></i>`. Use `ri-*-line` for outline and `ri-*-fill` for solid. One class per icon, no style prefix.
+- The glyph is always a separate `<i>` child with `aria-hidden="true"`. Icon-only controls keep a `visually-hidden` text label. Never put `ri-*` on the `<button>` or `<a>` itself.
+- Load `remixicon.css` once, globally, from a self-hosted copy. No CDN.
+- Full rules, the icon map and the upgrade steps (including why not to bump past 4.8.0) are in `references/Icons.md`.
+
 ## Scroll animations (SAL)
 
 Markup uses `data-sal`, optional `data-sal-duration`, and optional `data-sal-delay`. Never emit `data-aos`.
@@ -173,6 +182,7 @@ python3 dd_framework_helper.py validate --warn page.html
 - `dd-modal` not using `<dialog>`
 - `dd-tabs` using `<a>` instead of `<button>`, or `aria-selected` not `"true"`/`"false"`
 - `dd-section` without accessible name
+- Legacy icon-font classes (`fa`, `fas`, `far`, `fa-*`) and icon `<i class="ri-*">` elements missing `aria-hidden="true"`
 - `dd-cookie-consent` using `role="dialog"` with `aria-modal="false"`
 - `dd-filmstrip` using `<figure>` as caption (should be `<figcaption>`)
 
@@ -189,7 +199,8 @@ dd-framework/
     ├── SKILL.md                          ← you are here
     ├── references/
     │   ├── Agent-UI-Colors.md
-    │   └── Agent-UI-Theme-Builder.md
+    │   ├── Agent-UI-Theme-Builder.md
+    │   └── Icons.md                      ← Remix Icon rules, icon map, pinned version
     ├── scripts/
     │   ├── dd_framework_helper.py        ← CLI
     │   ├── test_dd_framework_helper.py   ← pytest
@@ -201,7 +212,8 @@ dd-framework/
         │   └── dd-{name}.spec.md         ← contract: params, a11y, tokens, translation
         └── source/
             ├── js/                       ← vendors/sal.js, components, main.js (sal init)
-            └── scss/                     ← vendors/sal.scss compiled into style.css
+            ├── scss/                     ← vendors/sal.scss compiled into style.css
+            └── vendors/remixicon/        ← Remix Icon 4.8.0 css + woff2/woff + LICENSE + VENDOR.json
 ```
 
 ## Build commands (consumer-side, for ldnddev's own sites)

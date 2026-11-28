@@ -59,16 +59,18 @@ dd-framework/
     ├── SKILL.md                          ← full agent guidance
     ├── references/
     │   ├── Agent-UI-Colors.md
-    │   └── Agent-UI-Theme-Builder.md
+    │   ├── Agent-UI-Theme-Builder.md
+    │   └── Icons.md
     ├── scripts/
     │   ├── dd_framework_helper.py
     │   ├── test_dd_framework_helper.py
     │   └── requirements.txt
     └── assets/
         ├── components.manifest.json
-        └── components/
-            ├── dd-{name}.html
-            └── dd-{name}.spec.md
+        ├── components/
+        │   ├── dd-{name}.html
+        │   └── dd-{name}.spec.md
+        └── source/vendors/remixicon/     ← Remix Icon 4.8.0 (Apache 2.0), see references/Icons.md
 ```
 
 ## Cross-skill consumption

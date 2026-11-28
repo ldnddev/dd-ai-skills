@@ -68,18 +68,21 @@
   font-weight: $weight  !important;
 }
 
+// Remix Icon glyph for ::before / ::after pseudo-elements. Pair with a
+// `content` codepoint annotated with its ri-* name, e.g. content: "\eb99"; // ri-close-line
 @mixin font_icon() {
-  font-family: "Font Awesome 6 Pro" !important;
+  font-family: "remixicon" !important;
   font-style: normal;
-  font-weight: 900;
+  font-weight: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   cursor: pointer;
 }
 
+// Brand glyphs (for example ri-facebook-circle-fill) live in the same font.
 @mixin font_icon_brand() {
-  font-family: "Font Awesome 6 Brands" !important;
-  font-style: normal;
-  font-weight: 900;
-  cursor: pointer;
+  @include font_icon();
 }
 
 /**

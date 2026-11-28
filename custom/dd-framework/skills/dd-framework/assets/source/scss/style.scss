@@ -14,11 +14,10 @@
 @use "regions/_header";
 @use "regions/_sidebar";
 
-// The following block includes the default fontawesome package
-@use "fontawesome/fontawesome";
-//@import "fontawesome/solid";
-@use "fontawesome/brands";
-@use "fontawesome/regular";
+// Icons use the Remix Icon font (Apache-2.0, pinned in vendors/remixicon/VENDOR.json).
+// It is NOT compiled into style.css: copy assets/source/vendors/remixicon/
+// (remixicon.css, remixicon.woff2, remixicon.woff) next to the built CSS and load
+// remixicon.css with a <link>. See references/Icons.md.
 
 // The following block includes the default elements
 @use "elements/_content";

@@ -52,7 +52,7 @@ Optional social block (icon links keep a `visually-hidden` text name):
 ```html
 <nav aria-label="Social">
   <ul class="menu">
-    <li class="menu-item"><a href="https://…"><span class="visually-hidden">Facebook</span><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+    <li class="menu-item"><a href="https://…"><span class="visually-hidden">Facebook</span><i class="ri-facebook-circle-fill" aria-hidden="true"></i></a></li>
   </ul>
 </nav>
 ```
@@ -63,7 +63,7 @@ See `dd-footer.html`.
 
 - **`<footer>` is the `contentinfo` landmark only at top level.** It must be a sibling of `<main>`, NOT nested inside it — nesting suppresses the landmark. (This is the exact fix applied in the dd-seo-audit dashboard.)
 - **Name each `<nav>`.** With multiple navigation landmarks on the page (header + footer + social), every `<nav>` needs a distinct accessible name — footer nav → "Footer", social nav → "Social".
-- **Icon-only social links must carry a text name** via `visually-hidden` (2.5.3 / 4.1.2); the icon glyph (`<i class="fa-…">` / `<svg>`) is decorative and marked `aria-hidden="true"`.
+- **Icon-only social links must carry a text name** via `visually-hidden` (2.5.3 / 4.1.2); the icon glyph (`<i class="ri-…" aria-hidden="true">` / `<svg>`) is decorative and marked `aria-hidden="true"`.
 - **Copyright** is plain text, not a heading.
 - If a company logo is present, `alt` names the company (or `alt=""` if the company name is adjacent visible text).
 
@@ -78,7 +78,7 @@ None required.
 { "nav_label": "Footer",
   "nav_items": [{"label":"Privacy","href":"/privacy"},{"label":"Terms","href":"/terms"}],
   "copyright": "© 2026 Company, LLC. All rights reserved.",
-  "social": [{"label":"Facebook","href":"https://…","icon":"fa-facebook"}] }
+  "social": [{"label":"Facebook","href":"https://…","icon":"ri-facebook-circle-fill"}] }
 ```
 
 ## Platform translation
