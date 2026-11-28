@@ -4,7 +4,7 @@ description: Source of truth for the ldnddev Framework component system. Provide
 license: MIT
 metadata:
     author: Jared Lyvers (ldnddev.com)
-    version: 3.0.0
+    version: 3.1.0
 ---
 
 # dd-framework — Component Contracts for the ldnddev Framework

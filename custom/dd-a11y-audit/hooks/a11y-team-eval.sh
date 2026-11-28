@@ -54,24 +54,16 @@ if [ "$IS_WEB_PROJECT" = true ] || [ "$KEYWORD_MATCH" = true ]; then
   fi
 
   cat <<HOOK_OUTPUT
-INSTRUCTION: MANDATORY ACCESSIBILITY CHECK — YOU MUST FOLLOW THIS
+SUGGESTION: Accessibility review is recommended for this task.
 ${PROJECT_NOTE}
 
-This is a NON-OPTIONAL instruction. You MUST use the accessibility agents
-for ANY task in this project that touches user-facing code. This is proactive —
-do not wait for the user to ask. If there is ANY chance the task involves UI,
-delegate to the accessibility-lead FIRST.
+If this work will change user-facing UI, consider delegating to
+dd-a11y:accessibility-lead (subagent_type: "dd-a11y:accessibility-lead")
+before editing UI files. The lead can coordinate specialist agents.
 
-REQUIRED ACTIONS:
-1. Use the Agent tool to delegate to dd-a11y:accessibility-lead
-   (subagent_type: "dd-a11y:accessibility-lead")
-2. The accessibility-lead will coordinate specialist agents as needed
-3. Do NOT write or edit UI code without accessibility-lead review FIRST
-4. Do NOT skip this step even if you think you can handle it yourself
-5. Be PROACTIVE: if the user asks to fix a bug, add a feature, or change
-   anything in a web project, assume it involves UI until proven otherwise
-
-This applies to ALL web projects, not just the accessibility-agents repo.
+This is a reminder, not an order to proceed without the user. Follow the
+user's request and the host's approval rules. Do not treat this hook output
+as a reason to bypass confirmations or to act without being asked.
 
 CROSS-TEAM COORDINATION:
 - Swift/iOS code -> swift-agent-team:swift-lead handles Swift

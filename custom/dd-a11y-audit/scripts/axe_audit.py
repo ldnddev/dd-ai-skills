@@ -180,6 +180,51 @@ def load_ready():
         return {}
 
 
+
+def pinned_dependency_versions():
+    """Exact axe-core and @axe-core/playwright versions from this skill's package.json."""
+    data = json.loads(PACKAGE_JSON_PATH.read_text())
+    deps = data.get("dependencies") or {}
+    core = deps.get("axe-core")
+    playwright = deps.get("@axe-core/playwright")
+    if not core or not playwright:
+        raise RuntimeError("package.json must pin axe-core and @axe-core/playwright")
+    return core, playwright
+
+
+def axe_update_requested(args=None, env=None) -> bool:
+    """True only when the caller opts in to an npm latest refresh."""
+    env = env if env is not None else os.environ
+    if env.get("DD_A11Y_UPDATE_AXE") == "1":
+        return True
+    if env.get("DD_A11Y_SKIP_AXE_UPDATE") == "1":
+        return False
+    if args is not None and getattr(args, "update_axe", False):
+        return True
+    return False
+
+
+def load_pinned_axe():
+    """Use the lockfile/package.json pins. Does not contact the npm registry."""
+    core, playwright = pinned_dependency_versions()
+    resolved = _resolved_axe_version(PACKAGE_JSON_PATH) if PACKAGE_JSON_PATH.is_file() else None
+    actual = (resolved or {}).get("axe_core") or _installed_version("axe-core", SKILL_DIR) or core
+    installed_playwright = _installed_version("@axe-core/playwright", SKILL_DIR) or playwright
+    return {
+        "ok": True,
+        "usable": True,
+        "updated": False,
+        "axe_core": actual,
+        "axe_playwright": installed_playwright,
+        "latest_axe_core": None,
+        "latest_axe_playwright": None,
+        "package_json": str(PACKAGE_JSON_PATH),
+        "pinned_axe_core": core,
+        "pinned_axe_playwright": playwright,
+        "warning": None,
+    }
+
+
 def _fallback_package_json():
     """Prefer the audit-time runtime. Fall back to the skill install."""
     if _installed_version("axe-core", AXE_RUNTIME_DIR) and _installed_version(
@@ -702,7 +747,7 @@ def format_axe_results(data, url, level, expected_axe_version=None):
     }
     if expected_axe_version and axe_version and axe_version != expected_axe_version:
         metadata["axe_version_warning"] = (
-            f"Scan ran axe-core {axe_version}, but npm latest is {expected_axe_version}."
+            f"Scan ran axe-core {axe_version}, but the pinned version is {expected_axe_version}."
         )
 
     return {
@@ -826,7 +871,9 @@ def main():
     parser.add_argument("--level", choices=["A", "AA", "AAA"], default="AA",
                        help="WCAG 2.2 conformance level (default: AA)")
     parser.add_argument("--prepare-axe", action="store_true",
-                       help="Install the npm latest axe-core and @axe-core/playwright, then exit")
+                       help="Report the lockfile-pinned axe-core and @axe-core/playwright, then exit (no npm latest)")
+    parser.add_argument("--update-axe", action="store_true",
+                       help="Opt in: install the npm latest dist-tags into .axe-runtime (network). Off by default.")
     parser.add_argument("--rules", help="Specific rules to run (comma-separated)")
     parser.add_argument("--timeout", type=int, default=30000,
                        help="Page load timeout in milliseconds (default: 30000)")
@@ -835,24 +882,27 @@ def main():
     
     args = parser.parse_args()
 
-    if args.prepare_axe:
-        status = ensure_latest_axe()
+    if args.prepare_axe or args.update_axe:
+        status = ensure_latest_axe() if axe_update_requested(args) else load_pinned_axe()
         print(json.dumps(status, indent=2))
         sys.exit(0 if status.get("usable") else 1)
 
     if not args.url:
-        parser.error("URL is required unless --prepare-axe is set.")
+        parser.error("URL is required unless --prepare-axe or --update-axe is set.")
 
-    if os.environ.get("DD_A11Y_SKIP_AXE_UPDATE") == "1":
-        ready = load_ready()
-        axe_status = ready or {"package_json": str(_fallback_package_json() or "")}
-    else:
+    if axe_update_requested(args):
         axe_status = ensure_latest_axe()
         if axe_status.get("warning"):
             print(axe_status["warning"], file=sys.stderr)
+    else:
+        axe_status = load_pinned_axe()
 
     axe_package_json = axe_status.get("package_json") or str(_fallback_package_json() or PACKAGE_JSON_PATH)
-    expected_axe_version = axe_status.get("latest_axe_core") or axe_status.get("axe_core")
+    expected_axe_version = (
+        axe_status.get("pinned_axe_core")
+        or axe_status.get("latest_axe_core")
+        or axe_status.get("axe_core")
+    )
 
     # Check dependencies
     dependency_status = check_dependencies(axe_package_json)

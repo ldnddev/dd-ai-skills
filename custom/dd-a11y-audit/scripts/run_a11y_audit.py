@@ -95,7 +95,7 @@ def collect_urls(args):
 
 
 def prepare_axe_env():
-    """Resolve npm latest axe-core once, then reuse that copy for every page."""
+    """Use lockfile-pinned axe-core. Do not refresh npm latest."""
     proc = subprocess.run(
         [sys.executable, str(SCRIPT_DIR / "axe_audit.py"), "--prepare-axe"],
         capture_output=True,
@@ -108,17 +108,18 @@ def prepare_axe_env():
             status = {}
         if status.get("warning"):
             print(status["warning"], file=sys.stderr)
-        elif status.get("axe_core"):
-            freshness = "current" if status.get("ok") else "installed"
+        elif status.get("axe_core") or status.get("pinned_axe_core"):
+            pin = status.get("pinned_axe_core") or status.get("axe_core")
             print(
-                f"axe-core {status['axe_core']} ({freshness}); "
-                f"@axe-core/playwright {status.get('axe_playwright') or 'unknown'}",
+                f"axe-core {status.get('axe_core') or pin} (pinned {pin}); "
+                f"@axe-core/playwright {status.get('axe_playwright') or status.get('pinned_axe_playwright') or 'unknown'}",
                 file=sys.stderr,
             )
     elif proc.stderr.strip():
         print(proc.stderr.strip(), file=sys.stderr)
     env = os.environ.copy()
     env["DD_A11Y_SKIP_AXE_UPDATE"] = "1"
+    env.pop("DD_A11Y_UPDATE_AXE", None)
     return env
 
 

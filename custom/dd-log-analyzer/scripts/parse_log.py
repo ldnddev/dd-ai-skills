@@ -281,7 +281,8 @@ def _rows(ordered: list[tuple[str, Bucket]], total_hits: int) -> list[dict]:
 def lookup_ips(ips: list[str], timeout: float = 30) -> dict[str, dict]:
     """Country, region, city, ISP, ASN, and hosting flag from ip-api.com.
 
-    The free batch endpoint is HTTP. Returns {} when the lookup fails.
+    The free batch endpoint is unencrypted HTTP only (https is a paid feature).
+    Callers must opt in (the CLI default is off). Returns {} when the lookup fails.
     """
     found: dict[str, dict] = {}
     fields = "status,message,country,regionName,city,isp,as,hosting,query"
