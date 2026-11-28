@@ -1,5 +1,6 @@
 ---
 name: dd-seo
+owner: Leif Oracle
 description: >
   Deterministic LLM-first SEO audits for websites, blog posts, and GitHub
   repositories. Use this when the user asks to "perform SEO analysis", "run SEO
