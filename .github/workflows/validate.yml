@@ -24,6 +24,16 @@ jobs:
       - name: Validate marketplace + plugins
         run: python3 scripts/validate_marketplace.py
 
+      - name: dd-framework icon regression checks (Remix Icon only, no Font Awesome)
+        run: |
+          python3 scripts/check_dd_framework_icons.py
+          python3 -m unittest discover -s scripts -p 'test_check_dd_framework_icons.py'
+
+      - name: dd-framework helper tests
+        run: |
+          python3 -m pip install -r custom/dd-framework/skills/dd-framework/scripts/requirements.txt
+          python3 -m pytest -q custom/dd-framework/skills/dd-framework/scripts
+
       - name: Lint shell scripts (ShellCheck)
         run: |
           if ! command -v shellcheck >/dev/null; then

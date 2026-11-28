@@ -98,7 +98,7 @@
       position: relative;
       & > a {
         &::after {
-          content: '\f0d7';
+          content: '\ea4d'; // ri-arrow-down-s-fill
           padding-left: 8px;
           @include mixins.font_icon();
         }
@@ -112,7 +112,7 @@
       &.-active {
         & > a {
           &::after {
-            content: '\f0d8';
+            content: '\ea77'; // ri-arrow-up-s-fill
           }
         }
         & .sub-menu {

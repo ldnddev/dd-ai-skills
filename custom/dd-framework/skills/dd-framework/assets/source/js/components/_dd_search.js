@@ -7,14 +7,14 @@ function dd_search() {
     if (search_toggle) {
       search_toggle.addEventListener('click', () => {
         // Toggle the -active class on the button itself
-        search_toggle.classList.toggle('fa-magnifying-glass');
-        search_toggle.classList.toggle('fa-times');
+        search_toggle.classList.toggle('ri-search-line');
+        search_toggle.classList.toggle('ri-close-line');
         // Toggle the -active class on the search div
         dd_search.classList.toggle('-active');
         // Force close menu
         // Toggle the -active class on the menu element
-        document.querySelector('.dd-menu__toggle').classList.remove('fa-times');
-        document.querySelector('.dd-menu__toggle').classList.add('fa-bars');
+        document.querySelector('.dd-menu__toggle').classList.remove('ri-close-line');
+        document.querySelector('.dd-menu__toggle').classList.add('ri-menu-line');
         document.querySelector('.navigation.-main-menu').classList.remove('-active');
       });
     }
@@ -23,8 +23,8 @@ function dd_search() {
       // Used if there is a close button as part of the search when open
       search_close.addEventListener('click', () => {
         // Toggle the -active class on the button itself
-        search_toggle.classList.toggle('fa-times');
-        search_toggle.classList.toggle('fa-magnifying-glass');
+        search_toggle.classList.toggle('ri-close-line');
+        search_toggle.classList.toggle('ri-search-line');
         // Toggle the -active class on the search div
         dd_search.classList.toggle('-active');
       });

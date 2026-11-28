@@ -284,6 +284,28 @@ def _check_component(comp_name: str, el: Any, findings: list[dict[str, Any]]) ->
                                      "message": "dd-score-ring figure form: svg needs an aria-label with the score"})
 
 
+# Font Awesome class tokens (removed from dd-framework; icons are Remix Icon ri-* classes).
+_FA_CLASS_RE = re.compile(r"^(?:fa|fas|far|fal|fat|fad|fab|fass|fasr|fasl|fast|fa-[a-z0-9-]+)$")
+_RI_CLASS_RE = re.compile(r"^ri-[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def _check_icons(soup: Any, findings: list[dict[str, Any]]) -> None:
+    """Flag removed Font Awesome classes and Remix Icon glyphs that are not hidden from AT."""
+    for el in soup.find_all(class_=True):
+        classes = _classes(el)
+        fa = [c for c in classes if _FA_CLASS_RE.match(c)]
+        if fa:
+            findings.append({"severity": "error", "component": "icons",
+                             "line": getattr(el, "sourceline", None),
+                             "message": f"Font Awesome class {fa[0]} is not supported; use a Remix Icon ri-* class"})
+        if any(_RI_CLASS_RE.match(c) for c in classes):
+            labelled_image = el.get("role") == "img" and (el.get("aria-label") or el.get("aria-labelledby"))
+            if el.get("aria-hidden") != "true" and not labelled_image:
+                findings.append({"severity": "error", "component": "icons",
+                                 "line": getattr(el, "sourceline", None),
+                                 "message": "Remix Icon glyph must be aria-hidden=\"true\" (or role=\"img\" with an aria-label)"})
+
+
 def cmd_validate(args: argparse.Namespace) -> None:
     try:
         from bs4 import BeautifulSoup
@@ -330,6 +352,8 @@ def cmd_validate(args: argparse.Namespace) -> None:
                 "line": getattr(el, "sourceline", None),
                 "message": f"Unknown dd-* class: {c} (not in manifest)",
             })
+
+    _check_icons(soup, findings)
 
     errors = [f for f in findings if f.get("severity") == "error"]
     warnings = [f for f in findings if f.get("severity") == "warning"]

@@ -24,7 +24,8 @@
     cursor: pointer;
     @include mixins.border_radius(7px, 0px, 0px, 7px);
     @include mixins.box_shadow();
-    & .fa {
+    & [class^="ri-"],
+    & [class*=" ri-"] {
       padding: 10px 15px;
     }
     & a {

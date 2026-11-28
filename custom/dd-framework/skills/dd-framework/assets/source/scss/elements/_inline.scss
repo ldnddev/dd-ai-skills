@@ -9,25 +9,25 @@ a {
   @include mixins.bg_transition(0.4s);
 
   &[href*="mailto:"]::before {
-    content: "\f2b6";
+    content: "\eef9"; // ri-mail-open-fill
     margin-right: 6px;
     @include mixins.font_icon();
   }
 
   &[href*="tel:"]::before {
-    content: "\f095";
+    content: "\efe9"; // ri-phone-fill
     margin-right: 6px;
     @include mixins.font_icon();
   }
 
   &[href*=".pdf"]::after {
-    content: "\f1c1";
+    content: "\ecfc"; // ri-file-pdf-fill
     margin-right: 6px;
     @include mixins.font_icon();
   }
 
   &[target="_blank"]::after {
-    content: "\f360";
+    content: "\f0f3"; // ri-share-box-fill
     margin-right: 6px;
     @include mixins.font_icon();
   }

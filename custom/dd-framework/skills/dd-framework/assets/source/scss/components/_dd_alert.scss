@@ -25,7 +25,7 @@
     &::before {
       @include mixins.font_icon();
       @include mixins.font_size(25px);
-      content: '\f05a';
+      content: '\ee58'; // ri-information-fill
     }
   }
   &__copy {
@@ -40,7 +40,7 @@
     border-color: variables.$c_info_border;
     color: variables.$c_info_text;
     & .dd-alert__heading:before {
-      content: '\f05a';
+      content: '\ee58'; // ri-information-fill
     }
   }
   &.-warning,
@@ -50,7 +50,7 @@
     border-color: variables.$c_warning_border;
     color: variables.$c_warning_text;
     & .dd-alert__heading:before {
-      content: '\f071';
+      content: '\ea20'; // ri-alert-fill
     }
   }
   &.-error,
@@ -59,7 +59,7 @@
     border-color: variables.$c_error_border;
     color: variables.$c_error_text;
     & .dd-alert__heading:before {
-      content: '\e417';
+      content: '\f168'; // ri-spam-2-fill
     }
   }
   &.-success {
@@ -67,7 +67,7 @@
     border-color: variables.$c_success_border;
     color: variables.$c_success_text;
     & .dd-alert__heading:before {
-      content: '\f058';
+      content: '\eb80'; // ri-checkbox-circle-fill
     }
   }
   &.-compact {

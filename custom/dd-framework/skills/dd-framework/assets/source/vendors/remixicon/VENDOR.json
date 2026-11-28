@@ -1,0 +1,19 @@
+{
+  "name": "remixicon",
+  "version": "4.8.0",
+  "license": "Apache-2.0",
+  "source": "https://registry.npmjs.org/remixicon/-/remixicon-4.8.0.tgz",
+  "npm_integrity": "sha512-8qTM/bWkmsAWitvcL9XrVPVdqHRrdmnNp4zCFBdmIHBygxfHWwoK6NzitbiMyRzjcXKBMlS/ab5M65/ZlxJTVA==",
+  "upstream": "https://github.com/Remix-Design/RemixIcon",
+  "files": {
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "remixicon.css": "e73073a051dddd9baf5602aeb47c9f08b702b8cedcad07551f745b303bcd100b",
+    "remixicon.woff": "0a6c2c1ed6151360efb496e89c3f488de0cd671cb8671b4166f5aee4d1e6b64a",
+    "remixicon.woff2": "c4a1e8cf19a54900a9a2d8f6be1fc3f29e716593774adc4afe63578dfca46631"
+  },
+  "omitted_legacy_files": [
+    "remixicon.eot",
+    "remixicon.svg",
+    "remixicon.ttf"
+  ]
+}
