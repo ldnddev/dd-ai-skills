@@ -1,0 +1,12 @@
+{
+  "name": "dd-research-brief",
+  "version": "1.0.0",
+  "description": "Research report and claim-check checklist: sourced claims, confidence levels, and a short fact-check mode for finished drafts.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["research", "fact-check", "sources", "brief"],
+  "skills": ["./skills/dd-research-brief"]
+}
