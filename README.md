@@ -18,6 +18,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — | Leif Oracle |
 | [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — | Leif Oracle |
 | [dd-godot-device-gate](custom/dd-godot-device-gate/) | `dd-godot-device-gate` | dd_airraid (Godot 4.7) perf and device gate runbook: live PC frame A/B and phone check. Docs only | — | Sten Forge |
+| [dd-team-onboarding](custom/dd-team-onboarding/) | `dd-team-onboarding` | Checklist for adding a new AI teammate: role doc, intros, roster and routing, weekly review. Docs only | — | Astra Atlas |
 
 ## Install
 
