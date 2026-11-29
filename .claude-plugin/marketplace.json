@@ -92,6 +92,42 @@
       "description": "dd_airraid (Godot 4.7) perf and device gate runbook — live A/B frame check on Jared's PC against the last merged build, and the Android phone check (debug APKs, wake/lock/restore, frames, pixels, touch). Documentation only.",
       "category": "qa",
       "tags": ["godot", "dd_airraid", "performance", "frame-gate", "android", "device-test"]
+    },
+    {
+      "name": "dd-team-onboarding",
+      "source": "./custom/dd-team-onboarding",
+      "description": "Checklist for adding a new AI teammate: finalize the role doc, introduce them to the team and rules, update roster and routing, and place them in the weekly review. Documentation only.",
+      "category": "collaboration",
+      "tags": ["onboarding", "team", "roster", "mimir"]
+    },
+    {
+      "name": "dd-research-brief",
+      "source": "./custom/dd-research-brief",
+      "description": "Research report and claim-check checklist: sourced claims, confidence levels, and a short fact-check mode for finished drafts. Documentation only.",
+      "category": "content",
+      "tags": ["research", "fact-check", "sources", "brief"]
+    },
+    {
+      "name": "dd-voice-check",
+      "source": "./custom/dd-voice-check",
+      "description": "Review pass for outgoing ldnddev copy against voice and content rules, with flagged lines and suggested rewrites. Documentation only.",
+      "category": "content",
+      "tags": ["voice", "content", "copy", "review"]
+    },
+    {
+      "name": "dd-growth-report",
+      "source": "./custom/dd-growth-report",
+      "description": "Monthly growth report for ldnddev.com and client sites: Search Console, GA4, GBP and Ubersuggest, with a read-only pull script. Credentials live outside the repo.",
+      "category": "seo",
+      "tags": ["growth", "search-console", "ga4", "seo", "report"]
+    },
+    {
+      "name": "dd-app-icon",
+      "source": "./custom/dd-app-icon",
+      "description": "Approved ldnddev app-icon system: tile, muted accent, d_d mark, platform sizes, and a handoff package. Design only; Sten Forge does the install after approval.",
+      "category": "design",
+      "tags": ["icon", "app-icon", "android", "desktop", "favicon"]
     }
   ]
 }
+

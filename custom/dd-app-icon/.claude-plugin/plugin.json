@@ -1,0 +1,12 @@
+{
+  "name": "dd-app-icon",
+  "version": "1.0.0",
+  "description": "Approved ldnddev app-icon system: tile, muted accent, d_d mark, platform sizes, and a handoff package. Design only; Sten Forge does the install after approval.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["icon", "app-icon", "android", "desktop", "favicon"],
+  "skills": ["./skills/dd-app-icon"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dd-voice-check",
+  "version": "1.0.0",
+  "description": "Review pass for outgoing ldnddev copy against voice and content rules, with flagged lines and suggested rewrites.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["voice", "content", "copy", "review"],
+  "skills": ["./skills/dd-voice-check"]
+}

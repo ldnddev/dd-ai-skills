@@ -18,6 +18,11 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — | Leif Oracle |
 | [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — | Leif Oracle |
 | [dd-godot-device-gate](custom/dd-godot-device-gate/) | `dd-godot-device-gate` | dd_airraid (Godot 4.7) perf and device gate runbook: live PC frame A/B and phone check. Docs only | — | Sten Forge |
+| [dd-team-onboarding](custom/dd-team-onboarding/) | `dd-team-onboarding` | Checklist for adding a new AI teammate: role doc, intros, roster and routing, weekly review. Docs only | — | Astra Atlas |
+| [dd-research-brief](custom/dd-research-brief/) | `dd-research-brief` | Research reports and fact-checks with sourced claims and confidence levels. Docs only | — | Runa Lens |
+| [dd-voice-check](custom/dd-voice-check/) | `dd-voice-check` | Review outgoing copy against ldnddev voice and content rules. Docs only | — | Freyja Quill |
+| [dd-growth-report](custom/dd-growth-report/) | `dd-growth-report` | Monthly growth report (Search Console, GA4, GBP, Ubersuggest) with a read-only pull script | python | Leif Oracle |
+| [dd-app-icon](custom/dd-app-icon/) | `dd-app-icon` | Approved ldnddev app-icon system and handoff package. Design only | — | Vor Loom |
 
 ## Install
 
