@@ -1,0 +1,12 @@
+{
+  "name": "dd-growth-report",
+  "version": "1.0.0",
+  "description": "Monthly growth report for ldnddev.com and client sites: Search Console, GA4, GBP and Ubersuggest, with fixed metric definitions and owned actions. Pull script by Sten Forge.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["growth", "search-console", "ga4", "seo", "report"],
+  "skills": ["./skills/dd-growth-report"]
+}
