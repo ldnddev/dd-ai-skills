@@ -17,6 +17,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-site-speed](custom/dd-site-speed-audit/) | `dd-site-speed` | Page speed / Core Web Vitals depth (PSI lab + field) + dashboard + task list | — | Leif Oracle |
 | [dd-audit](custom/dd-audit/) | `dd-audit` | Orchestrator: nested crawl + SEO + speed dashboards under one cover page (requires those plugins + dd-site-compare) | — | Leif Oracle |
 | [dd-log-analyzer](custom/dd-log-analyzer/) | `dd-log-analyzer` | Access-log dashboard: visitors, browsers vs crawlers, status, URLs, referrers, TLS, optional country/network | — | Leif Oracle |
+| [dd-godot-device-gate](custom/dd-godot-device-gate/) | `dd-godot-device-gate` | dd_airraid (Godot 4.7) perf and device gate runbook: live PC frame A/B and phone check. Docs only | — | Sten Forge |
 
 ## Install
 

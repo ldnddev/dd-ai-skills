@@ -85,6 +85,13 @@
       "description": "Access-log dashboard — visitors, browsers versus crawlers, status, URLs, referrers, TLS, and optional country/network lookup. Framework report with CSV/JSON downloads.",
       "category": "qa",
       "tags": ["access-log", "visitors", "bots", "geo", "goaccess", "bandwidth"]
+    },
+    {
+      "name": "dd-godot-device-gate",
+      "source": "./custom/dd-godot-device-gate",
+      "description": "dd_airraid (Godot 4.7) perf and device gate runbook — live A/B frame check on Jared's PC against the last merged build, and the Android phone check (debug APKs, wake/lock/restore, frames, pixels, touch). Documentation only.",
+      "category": "qa",
+      "tags": ["godot", "dd_airraid", "performance", "frame-gate", "android", "device-test"]
     }
   ]
 }
