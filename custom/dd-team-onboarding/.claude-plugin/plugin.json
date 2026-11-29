@@ -1,0 +1,12 @@
+{
+  "name": "dd-team-onboarding",
+  "version": "1.0.0",
+  "description": "Checklist for adding a new AI teammate: role doc, intros, roster and routing, inbox coverage, and the weekly review.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["onboarding", "team", "roster", "mimir"],
+  "skills": ["./skills/dd-team-onboarding"]
+}
