@@ -92,6 +92,14 @@
       "description": "dd_airraid (Godot 4.7) perf and device gate runbook — live A/B frame check on Jared's PC against the last merged build, and the Android phone check (debug APKs, wake/lock/restore, frames, pixels, touch). Documentation only.",
       "category": "qa",
       "tags": ["godot", "dd_airraid", "performance", "frame-gate", "android", "device-test"]
+    },
+    {
+      "name": "dd-app-icon",
+      "source": "./custom/dd-app-icon",
+      "description": "Approved ldnddev app-icon system: tile, muted accent, d_d mark, platform sizes, and a handoff package. Design only; Sten Forge does the install after approval.",
+      "category": "design",
+      "tags": ["icon", "app-icon", "android", "desktop", "favicon"]
     }
   ]
 }
+
