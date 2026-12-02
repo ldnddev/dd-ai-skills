@@ -1,0 +1,12 @@
+{
+  "name": "dd-interface-review",
+  "version": "1.0.0",
+  "description": "Design-review checklist for screens, pages, flows and change diffs: accessibility, layout, writing, typography, color, UI polish and motion, with a house note for dd-framework tokens and dd_airraid HUD exceptions. Documentation only.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["design", "review", "interface", "wcag", "checklist"],
+  "skills": ["./skills/dd-interface-review"]
+}
