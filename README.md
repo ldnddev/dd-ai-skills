@@ -23,6 +23,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-voice-check](custom/dd-voice-check/) | `dd-voice-check` | Review outgoing copy against ldnddev voice and content rules. Docs only | — | Freyja Quill |
 | [dd-growth-report](custom/dd-growth-report/) | `dd-growth-report` | Monthly growth report (Search Console, GA4, GBP, Ubersuggest) with a read-only pull script | python | Leif Oracle |
 | [dd-app-icon](custom/dd-app-icon/) | `dd-app-icon` | Approved ldnddev app-icon system and handoff package. Design only | — | Vor Loom |
+| [dd-interface-review](custom/dd-interface-review/) | `dd-interface-review` | Design-review checklist (Jakub Krehel's interface-review and better-* skills) with a house note for dd-framework tokens and HUD exceptions. Docs only | — | Vor Loom |
 
 ## Install
 

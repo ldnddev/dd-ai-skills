@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.7"
+    "version": "1.4.8"
   },
   "plugins": [
     {
@@ -127,6 +127,13 @@
       "description": "Approved ldnddev app-icon system: tile, muted accent, d_d mark, platform sizes, and a handoff package. Design only; Sten Forge does the install after approval.",
       "category": "design",
       "tags": ["icon", "app-icon", "android", "desktop", "favicon"]
+    },
+    {
+      "name": "dd-interface-review",
+      "source": "./custom/dd-interface-review",
+      "description": "Design-review checklist for screens, pages, flows and change diffs: accessibility, layout, writing, typography, color, UI polish and motion, with a house note for dd-framework tokens and dd_airraid HUD exceptions. Documentation only.",
+      "category": "design",
+      "tags": ["design", "review", "interface", "wcag", "checklist"]
     }
   ]
 }
