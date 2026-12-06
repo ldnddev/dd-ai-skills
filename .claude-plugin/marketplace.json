@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.8"
+    "version": "1.4.9"
   },
   "plugins": [
     {
@@ -134,6 +134,13 @@
       "description": "Design-review checklist for screens, pages, flows and change diffs: accessibility, layout, writing, typography, color, UI polish and motion, with a house note for dd-framework tokens and dd_airraid HUD exceptions. Documentation only.",
       "category": "design",
       "tags": ["design", "review", "interface", "wcag", "checklist"]
+    },
+    {
+      "name": "dd-promo-cut",
+      "source": "./custom/dd-promo-cut",
+      "description": "Captioned ldnddev promo and explainer videos on the box: verified script, piper voiceover, faster-whisper word timings, Remotion template render with an FFmpeg-only fallback, -16 LUFS final encode and a claims-on-screen review.",
+      "category": "content",
+      "tags": ["video", "promo", "captions", "whisper", "remotion", "ffmpeg"]
     }
   ]
 }

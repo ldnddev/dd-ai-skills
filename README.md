@@ -24,6 +24,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-growth-report](custom/dd-growth-report/) | `dd-growth-report` | Monthly growth report (Search Console, GA4, GBP, Ubersuggest) with a read-only pull script | python | Leif Oracle |
 | [dd-app-icon](custom/dd-app-icon/) | `dd-app-icon` | Approved ldnddev app-icon system and handoff package. Design only | — | Vor Loom |
 | [dd-interface-review](custom/dd-interface-review/) | `dd-interface-review` | Design-review checklist (Jakub Krehel's interface-review and better-* skills) with a house note for dd-framework tokens and HUD exceptions. Docs only | — | Vor Loom |
+| [dd-promo-cut](custom/dd-promo-cut/) | `dd-promo-cut` | Captioned promo and explainer videos: piper VO, Whisper word timings, Remotion template with FFmpeg fallback, claims-on-screen review | python, npm (template only) | Sif Reel |
 
 ## Install
 
