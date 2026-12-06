@@ -23,5 +23,6 @@ For other agents, copy `skills/dd-godot-device-gate/` (SKILL.md and `references/
 - `skills/dd-godot-device-gate/SKILL.md` — the runbook
 - `skills/dd-godot-device-gate/references/pc-ab-package.md` — PC A/B package outline
 - `skills/dd-godot-device-gate/references/phone-bundle.md` — phone bundle outline
+- Capture stills and phone-visit shots: link `custom/dd-capture-review/skills/dd-capture-review/references/capture-checklist.md` (C1–C9). Do not copy that checklist into this skill.
 
 Ticket: ldnddev/team#197.
