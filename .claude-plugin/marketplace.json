@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.9"
+    "version": "1.4.11"
   },
   "plugins": [
     {
@@ -134,6 +134,13 @@
       "description": "Design-review checklist for screens, pages, flows and change diffs: accessibility, layout, writing, typography, color, UI polish and motion, with a house note for dd-framework tokens and dd_airraid HUD exceptions. Documentation only.",
       "category": "design",
       "tags": ["design", "review", "interface", "wcag", "checklist"]
+    },
+    {
+      "name": "dd-capture-review",
+      "source": "./custom/dd-capture-review",
+      "description": "Playbook for frame-accurate motion and visual review of device captures (dd_airraid phone captures and other screen recordings): native lp frame extraction with ffmpeg, A/B time alignment, dd_wcag contrast sampling, a linkable capture checklist and a PASS / FAIL / NEEDS RECAPTURE report. Documentation only.",
+      "category": "design",
+      "tags": ["capture", "screen-recording", "ffmpeg", "frame-review", "motion-review"]
     },
     {
       "name": "dd-promo-cut",
