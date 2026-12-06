@@ -13,10 +13,18 @@ Owner: Vor Loom (`dd-capture-review`). Use for two takes of the same scenario (b
 
 Print one brightness value per frame (whole frame), then find the first frame that jumps away from the menu or loading frame.
 
+`$EV` is the same evidence folder as in `ffmpeg-recipes.md`. Create it first if you have not already:
+
 ```bash
-# one line of YAVG (mean luma) per frame, written to a text file
-ffmpeg -v error -i A.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=A.yavg.txt" -f null -
-ffmpeg -v error -i B.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=B.yavg.txt" -f null -
+EV=evidence/<ticket>-<name>
+mkdir -p "$EV"
+```
+
+Write one line of YAVG (mean luma) per frame into that folder. These text files are a filter side effect (`metadata=print:file=`), so ffmpeg `-n` does not protect them: a rerun overwrites the named file.
+
+```bash
+ffmpeg -v error -i A.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=$EV/A.yavg.txt" -f null -
+ffmpeg -v error -i B.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=$EV/B.yavg.txt" -f null -
 ```
 
 Check the frame the script reports by extracting it (`ffmpeg-recipes.md`) and looking at it. If a splash or fade makes the jump ambiguous, pick a more specific cue by eye (the first frame the plane or HUD appears) and record that frame number instead.
@@ -61,7 +69,7 @@ top = lag_scores(fa[ga:], fb[gb:], max_lag=30)[:2]   # fine lag, inside gameplay
 print("fine lag (frames) and score, best then runner-up:", [(l, round(s, 3)) for s, l in top])
 ```
 
-Run: `python3 align.py A.yavg.txt B.yavg.txt` (the file name is up to you). On a synthetic pair with a 0.5 s and a 0.8 s menu it printed coarse lag 18 and fine lag 0.
+Run: `python3 align.py "$EV/A.yavg.txt" "$EV/B.yavg.txt"` (the two files from step 1). On a synthetic pair with a 0.5 s and a 0.8 s menu it printed coarse lag 18 and fine lag 0.
 
 How to read it:
 
