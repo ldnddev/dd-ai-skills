@@ -1,0 +1,12 @@
+{
+  "name": "dd-capture-review",
+  "version": "1.0.0",
+  "description": "Playbook for frame-accurate motion and visual review of device captures (dd_airraid phone captures and other app or game screen recordings): ffmpeg frame extraction at native lp scale, A/B time alignment, dd_wcag contrast sampling, a linkable capture checklist and a PASS / FAIL / NEEDS RECAPTURE report format. Documentation only.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["capture", "screen-recording", "ffmpeg", "frame-review", "dd_airraid", "motion-review"],
+  "skills": ["./skills/dd-capture-review"]
+}
