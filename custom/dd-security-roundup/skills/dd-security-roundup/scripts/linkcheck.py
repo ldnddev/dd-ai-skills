@@ -13,9 +13,11 @@ Each link gets one verdict:
   dead           HTTP 404 or 410, or a title that says the page was not found.
                  Fix or drop these.
   error          other 4xx or 5xx, or a connection failure. Re-check by hand.
-  skipped        localhost, a blocked IP literal, a URL with credentials, or a
+  skipped        localhost, a blocked IP literal, a URL with credentials, a
                  name that DNS (under the active policy) resolved to a blocked
-                 address
+                 address, or a WPScan URL (wpscan.com and its subdomains).
+                 WPScan links are kept as citations and are not fetched.
+                 The title is "skipped (WPScan terms)".
 
 Exit code is 1 only when at least one link is dead. The summary reports how many
 links could NOT be verified, so "none dead" is never overstated.
@@ -25,7 +27,9 @@ quoted advisory text) are ignored.
 
 Safety: only http and https links. Localhost, .local, and private or alternate
 IP literals are refused, including on redirects. URLs with userinfo are skipped
-and redacted in output. By default, names are resolved; if every answer is in
+and redacted in output. wpscan.com and its subdomains are skipped without a
+fetch, including on redirects, because WPScan's API terms forbid scraping and
+caching (https://wpscan.com/api/). By default, names are resolved; if every answer is in
 198.18.0.0/15 (this box's sinkhole), the check falls back to the literal check.
 --strict-dns forces a full DNS check (it rejects every name on this box).
 --no-strict-dns skips DNS; do not use that flag on Jared's machines. 200 KB
@@ -70,6 +74,12 @@ def has_userinfo(url: str) -> bool:
     return bool(parts.username or parts.password)
 
 
+def is_wpscan_host(host: str) -> bool:
+    """True for wpscan.com and any of its subdomains."""
+    name = (host or "").strip().strip("[]").lower().rstrip(".")
+    return name == "wpscan.com" or name.endswith(".wpscan.com")
+
+
 class PublicOnlyRedirect(urllib.request.HTTPRedirectHandler):
     dns = rc.DNS_DEFAULT
 
@@ -78,6 +88,8 @@ class PublicOnlyRedirect(urllib.request.HTTPRedirectHandler):
         if parts.username or parts.password:
             raise urllib.error.URLError("redirect with credentials refused")
         host = parts.hostname or ""
+        if is_wpscan_host(host):
+            raise urllib.error.URLError("redirect to WPScan refused")
         if parts.scheme not in ("http", "https") or not rc.is_public_host(host, self.dns):
             raise urllib.error.URLError("redirect to a non-public host refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -112,6 +124,8 @@ def check(url: str, opener, timeout: int, dns: str = rc.DNS_DEFAULT) -> dict:
     if has_userinfo(url):
         return result(url, "skipped", title="credentials in URL redacted")
     parts = urllib.parse.urlsplit(url)
+    if is_wpscan_host(parts.hostname or ""):
+        return result(url, "skipped", title="skipped (WPScan terms)")
     if not rc.is_public_host(parts.hostname or "", dns):
         return result(url, "skipped")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) dd-security-roundup-linkcheck"})
@@ -120,7 +134,11 @@ def check(url: str, opener, timeout: int, dns: str = rc.DNS_DEFAULT) -> dict:
             code, body = resp.status, resp.read(BODY_CAP)
     except urllib.error.HTTPError as exc:
         code, body = exc.code, exc.read(BODY_CAP)
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except urllib.error.URLError as exc:
+        if "wpscan" in str(exc).lower():
+            return result(url, "skipped", title="skipped (WPScan terms)")
+        return result(url, "error")
+    except (TimeoutError, OSError):
         return result(url, "error")
     verdict, title = classify(code, len(body), body.decode("utf-8", "ignore"))
     return result(url, verdict, code, title)
@@ -170,7 +188,10 @@ def main(argv=None) -> int:
     for r in results:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     unverified = counts.get("bot_challenge", 0) + counts.get("error", 0) + counts.get("skipped", 0)
+    wpscan_skipped = sum(1 for r in results if r["verdict"] == "skipped" and "wpscan" in (r.get("title") or "").lower())
     print(f"{len(results)} links: {counts}. Unverified (kept): {unverified}.")
+    if wpscan_skipped:
+        print(f"{wpscan_skipped} WPScan links not fetched (WPScan terms).")
     for r in results:
         if r["verdict"] in ("dead", "error"):
             print(f"  {r['verdict']} {r['code']} {r['url']}")

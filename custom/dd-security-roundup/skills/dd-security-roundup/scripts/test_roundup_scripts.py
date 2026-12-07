@@ -287,6 +287,42 @@ class LinkcheckTests(unittest.TestCase):
         )
         self.assertEqual(linkcheck.redact_url("https://example.com/p"), "https://example.com/p")
 
+    def test_wpscan_hosts_are_detected(self):
+        for host in ("wpscan.com", "www.wpscan.com", "enterprise-data.wpscan.com", "WPSCAN.COM.", "api.wpscan.com"):
+            self.assertTrue(linkcheck.is_wpscan_host(host), host)
+        for host in ("example.com", "notwpscan.com", "wpscan.com.evil.example", "wpscan.org", "wordpress.org", ""):
+            self.assertFalse(linkcheck.is_wpscan_host(host), host)
+
+    def test_wpscan_urls_are_skipped_without_fetch(self):
+        opener = mock.Mock()
+        urls = (
+            "https://wpscan.com/wordpresses/",
+            "https://www.wpscan.com/vulnerability/abc/",
+            "https://enterprise-data.wpscan.com/plugins.json.gz",
+        )
+        for url in urls:
+            r = linkcheck.check(url, opener, 5, rc.DNS_OFF)
+            self.assertEqual(r["verdict"], "skipped", url)
+            self.assertEqual(r["title"], "skipped (WPScan terms)")
+            self.assertEqual(r["url"], url)
+            self.assertIsNone(r["code"])
+        opener.open.assert_not_called()
+
+    def test_redirect_to_wpscan_is_refused(self):
+        handler = linkcheck.PublicOnlyRedirect()
+        handler.dns = rc.DNS_OFF
+        req = urllib.request.Request("https://example.com/a")
+        with self.assertRaises(urllib.error.URLError) as ctx:
+            handler.redirect_request(req, None, 302, "Found", {}, "https://wpscan.com/wordpresses/")
+        self.assertIn("wpscan", str(ctx.exception).lower())
+
+    def test_wpscan_redirect_error_is_skipped_not_error(self):
+        opener = mock.Mock()
+        opener.open.side_effect = urllib.error.URLError("redirect to WPScan refused")
+        r = linkcheck.check("https://example.com/via", opener, 5, rc.DNS_OFF)
+        self.assertEqual(r["verdict"], "skipped")
+        self.assertEqual(r["title"], "skipped (WPScan terms)")
+
 
 class StyleTests(unittest.TestCase):
     def test_dashes_are_errors_and_curly_quotes_warnings(self):
