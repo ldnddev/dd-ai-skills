@@ -5,7 +5,7 @@ description: Only Sten Forge uses this skill; other assistants skip it. Runbook 
 license: MIT
 metadata:
     author: Sten Forge (ldnddev.com)
-    version: 1.1.0
+    version: 1.1.1
 ---
 
 # dd-godot-device-gate — dd_airraid perf and device gate
@@ -29,6 +29,7 @@ It does not replace `godot-gdscript-headless-testing` (headless unit tests and C
 - Jared says go for the PC check, the phone check, or both, and names the devices.
 - A box A/B result is near or over 10% and you need to decide whether it is real.
 - A phone run came back with a lock, a frame over 100 ms, or a pixel diff, and you need to judge it.
+- Phone-visit or design-review stills need a capture check: use the linked `dd-capture-review` checklist (C1–C9); do not copy it into this skill.
 
 ## Hard rules
 
@@ -184,7 +185,18 @@ Report straight away, pass or fail:
 
 If every gate passes, mark the PR ready for review (no merge), with the numbers in the PR body. If anything fails, leave it as a draft and propose a fix.
 
+## Capture checklist (link, do not copy)
+
+This skill does not carry its own capture or screenshot checklist. Visual captures and stills (phone-visit shots, design-review stills, and look-run screenshots used for judgment) are checked against `dd-capture-review`:
+
+`custom/dd-capture-review/skills/dd-capture-review/references/capture-checklist.md`
+
+Use the stable IDs C1–C9. For example: see dd-capture-review C4, subject in frame. If the checklist changes, only that file changes.
+
+This does not replace the gate rules in this skill (frames, pixels, touch, restore). Those thresholds stay here.
+
 ## References
 
 - `references/pc-ab-package.md` — outline of the PC A/B run script and shim.
 - `references/phone-bundle.md` — outline of the phone driver, the lock check and the restore.
+- `custom/dd-capture-review/skills/dd-capture-review/references/capture-checklist.md` — capture checklist (C1–C9). Link it; do not copy it.
