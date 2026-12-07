@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.10"
+    "version": "1.4.11"
   },
   "plugins": [
     {
@@ -141,6 +141,13 @@
       "description": "Playbook for frame-accurate motion and visual review of device captures (dd_airraid phone captures and other screen recordings): native lp frame extraction with ffmpeg, A/B time alignment, dd_wcag contrast sampling, a linkable capture checklist and a PASS / FAIL / NEEDS RECAPTURE report. Documentation only.",
       "category": "design",
       "tags": ["capture", "screen-recording", "ffmpeg", "frame-review", "motion-review"]
+    },
+    {
+      "name": "dd-promo-cut",
+      "source": "./custom/dd-promo-cut",
+      "description": "Captioned ldnddev promo and explainer videos on the box: verified script, piper voiceover, faster-whisper word timings, Remotion template render with an FFmpeg-only fallback, -16 LUFS final encode and a claims-on-screen review.",
+      "category": "content",
+      "tags": ["video", "promo", "captions", "whisper", "remotion", "ffmpeg"]
     }
   ]
 }

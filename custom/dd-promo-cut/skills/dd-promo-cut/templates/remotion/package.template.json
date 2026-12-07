@@ -1,0 +1,20 @@
+{
+  "name": "dd-promo-cut-render",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Remotion render template for dd-promo-cut. Copy to <project>/remotion/package.json, then npm ci or npm i --save-exact. Remotion itself is under the Remotion License, not MIT.",
+  "scripts": {
+    "check": "tsc -p .",
+    "still": "remotion still src/index.ts Promo stills/check.png --frame=60",
+    "render": "remotion render src/index.ts Promo out/promo-raw.mp4 --codec=h264 --crf=16"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "typescript": "7.0.2"
+  }
+}
