@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Custom Claude Code plugins for design + development workflows.",
-    "version": "1.4.12"
+    "version": "1.4.13"
   },
   "plugins": [
     {
@@ -148,7 +148,13 @@
       "description": "Captioned ldnddev promo and explainer videos on the box: verified script, piper voiceover, faster-whisper word timings, Remotion template render with an FFmpeg-only fallback, -16 LUFS final encode and a claims-on-screen review.",
       "category": "content",
       "tags": ["video", "promo", "captions", "whisper", "remotion", "ffmpeg"]
+    },
+    {
+      "name": "dd-security-roundup",
+      "source": "./custom/dd-security-roundup",
+      "description": "Weekly security roundup for PHP, Pantheon, WordPress and Drupal: sources and fallbacks, reporting window, severity triage, no-CVE campaign sweep, link check and house style. Optional read-only helper scripts.",
+      "category": "research",
+      "tags": ["security", "roundup", "wordpress", "drupal", "php", "pantheon"]
     }
   ]
 }
-
