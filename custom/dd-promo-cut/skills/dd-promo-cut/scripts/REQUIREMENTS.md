@@ -3,10 +3,16 @@
 Install these on the box only, in a project venv or node project. Never on Jared's computers,
 never from an install hook or CI, and never bundled into a shipped app.
 
-Python venv (`python3 -m venv tools/venv`):
-- `faster-whisper` (MIT; tested 1.2.1, CTranslate2 4.9.1). Model: Whisper `small` (MIT), CPU float32 by default. int8 silently returned empty transcripts on the box on 2026-11-29, so `transcribe.py` retries in float32 and exits non-zero if the result is still empty. Caption sync is faster-whisper only. Do not install whisperX: a 2026-11-30 license check stopped at NLTK `punkt_tab`, which has no stated license.
-- `piper-tts` (GPL-3.0-or-later; tested 1.8.0). Used as a local tool only; its output audio is ours.
-- `numpy` (comes with faster-whisper)
+Python venv (`python3 -m venv tools/venv`). Pin to the versions verified on the box on 2026-12-06 (America/Chicago) and on PyPI (none yanked):
+
+```
+pip install faster-whisper==1.2.1 ctranslate2==4.9.1 piper-tts==1.8.0 numpy==2.5.5 scipy==1.18.1
+```
+
+- `faster-whisper==1.2.1` (MIT; uses `ctranslate2==4.9.1`). Model: Whisper `small` (MIT), CPU float32 by default. int8 silently returned empty transcripts on the box on 2026-11-29, so `transcribe.py` retries in float32 and exits non-zero if the result is still empty. Caption sync is faster-whisper only. Do not install whisperX: a 2026-11-30 license check stopped at NLTK `punkt_tab`, which has no stated license.
+- `piper-tts==1.8.0` (GPL-3.0-or-later). Used as a local tool only; its output audio is ours.
+- `numpy==2.5.5` (comes with faster-whisper; pin it so the venv matches the box).
+- `scipy==1.18.1` (BSD-3-Clause; required by `make_music.py`, which imports `scipy.signal`). `REQUIREMENTS.md` previously omitted it.
 
 System:
 - `ffmpeg` / `ffprobe` with libass, libx264, drawtext (tested 7.1.5, Debian GPL build). Local tool only.
