@@ -60,7 +60,7 @@ def main(argv=None) -> int:
     try:
         start = date.fromisoformat(args.start) if args.start else None
         end = date.fromisoformat(args.end) if args.end else None
-        status, body = rc.fetch(KEV_URL, [KEV_HOST], timeout=120)
+        status, body, _headers = rc.fetch(KEV_URL, [KEV_HOST], timeout=120)
         if status != 200:
             raise rc.FetchError(f"HTTP {status}")
         hits = filter_kev(json.loads(body), start, end, args.keyword, args.cve)

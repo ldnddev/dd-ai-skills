@@ -90,7 +90,7 @@ def main(argv=None) -> int:
             result[slug] = {"status": "error", "detail": "invalid slug"}
             continue
         try:
-            _, body = rc.fetch(build_url(slug, args.kind), [WP_HOST], timeout=40)
+            _, body, _headers = rc.fetch(build_url(slug, args.kind), [WP_HOST], timeout=40)
             result[slug] = summarize(json.loads(body), args.versions, args.snippet)
         except (rc.FetchError, ValueError) as exc:
             result[slug] = {"status": "error", "detail": str(exc)[:120]}

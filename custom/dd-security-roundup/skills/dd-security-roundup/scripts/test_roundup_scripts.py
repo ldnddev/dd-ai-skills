@@ -1,8 +1,11 @@
 """Offline tests for the dd-security-roundup helper scripts. No network."""
 
 import json
+import socket
 import tempfile
 import unittest
+import urllib.error
+import urllib.request
 from datetime import date
 from pathlib import Path
 from unittest import mock
@@ -13,6 +16,10 @@ import nvd_window
 import roundup_common as rc
 import style_check
 import wp_org_lookup
+
+
+def _addr(ip: str):
+    return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 0))]
 
 
 class WindowTests(unittest.TestCase):
@@ -37,12 +44,80 @@ class FetchTests(unittest.TestCase):
                 rc.fetch(url, ["services.nvd.nist.gov"])
 
     def test_private_hosts_are_not_public(self):
-        for host in ("localhost", "127.0.0.1", "10.0.0.5", "169.254.169.254", "[::1]", "a.localhost", ""):
-            self.assertFalse(rc.is_public_host(host), host)
+        for host in ("localhost", "127.0.0.1", "10.0.0.5", "169.254.169.254", "[::1]", "a.localhost", "printer.local", ""):
+            self.assertFalse(rc.is_public_host(host, rc.DNS_OFF), host)
 
     def test_public_names_pass_without_dns(self):
-        self.assertTrue(rc.is_public_host("www.php.net"))
-        self.assertTrue(rc.is_public_host("93.184.216.34"))
+        self.assertTrue(rc.is_public_host("www.php.net", rc.DNS_OFF))
+        self.assertTrue(rc.is_public_host("93.184.216.34", rc.DNS_OFF))
+
+
+class HostLiteralTests(unittest.TestCase):
+    """H1: alternate IP forms, trailing dots, IPv4-mapped IPv6, CGNAT. Offline only."""
+
+    BLOCKED = (
+        "2130706433",
+        "0x7f000001",
+        "0177.0.0.1",
+        "127.1",
+        "127.0.1",
+        "0x7f.0.0.1",
+        "0",
+        "127.0.0.1.",
+        "::ffff:127.0.0.1",
+        "::ffff:169.254.169.254",
+        "100.64.0.1",
+        "100.127.255.254",
+    )
+
+    def test_alternate_and_mapped_literals_are_blocked(self):
+        for host in self.BLOCKED:
+            self.assertFalse(rc.is_public_host(host, rc.DNS_OFF), host)
+            self.assertFalse(rc.is_public_host(host, rc.DNS_DEFAULT), host)
+            self.assertFalse(rc.is_public_host(host, rc.DNS_STRICT), host)
+
+    def test_public_ipv4_still_allowed(self):
+        self.assertTrue(rc.is_public_host("8.8.8.8", rc.DNS_OFF))
+        self.assertTrue(rc.is_public_host("8.8.8.8.", rc.DNS_OFF))
+
+    def test_local_names_blocked_without_dns(self):
+        with mock.patch.object(rc.socket, "getaddrinfo") as g:
+            self.assertFalse(rc.is_public_host("foo.local", rc.DNS_DEFAULT))
+            self.assertFalse(rc.is_public_host("foo.localhost", rc.DNS_DEFAULT))
+            g.assert_not_called()
+
+
+class DnsPolicyTests(unittest.TestCase):
+    """M1: default resolves, sinkhole fallback, --strict-dns, --no-strict-dns."""
+
+    def test_default_allows_name_when_every_answer_is_the_box_sinkhole(self):
+        with mock.patch.object(rc.socket, "getaddrinfo", return_value=_addr("198.18.0.1")):
+            self.assertTrue(rc.is_public_host("www.php.net", rc.DNS_DEFAULT))
+
+    def test_default_rejects_name_when_any_answer_is_blocked(self):
+        with mock.patch.object(rc.socket, "getaddrinfo", return_value=_addr("127.0.0.1")):
+            self.assertFalse(rc.is_public_host("internal.example", rc.DNS_DEFAULT))
+        mixed = _addr("93.184.216.34") + _addr("198.18.0.1")
+        with mock.patch.object(rc.socket, "getaddrinfo", return_value=mixed):
+            self.assertFalse(rc.is_public_host("mixed.example", rc.DNS_DEFAULT))
+
+    def test_default_allows_name_with_a_public_answer(self):
+        with mock.patch.object(rc.socket, "getaddrinfo", return_value=_addr("93.184.216.34")):
+            self.assertTrue(rc.is_public_host("example.com", rc.DNS_DEFAULT))
+
+    def test_strict_rejects_the_box_sinkhole(self):
+        with mock.patch.object(rc.socket, "getaddrinfo", return_value=_addr("198.18.0.1")):
+            self.assertFalse(rc.is_public_host("www.php.net", rc.DNS_STRICT))
+
+    def test_off_does_not_resolve(self):
+        with mock.patch.object(rc.socket, "getaddrinfo") as g:
+            self.assertTrue(rc.is_public_host("www.php.net", rc.DNS_OFF))
+            g.assert_not_called()
+
+    def test_resolution_failure_is_rejected_when_dns_is_on(self):
+        with mock.patch.object(rc.socket, "getaddrinfo", side_effect=socket.gaierror("nxdomain")):
+            self.assertFalse(rc.is_public_host("no-such.example", rc.DNS_DEFAULT))
+            self.assertFalse(rc.is_public_host("no-such.example", rc.DNS_STRICT))
 
 
 class NvdTests(unittest.TestCase):
@@ -75,10 +150,44 @@ class NvdTests(unittest.TestCase):
             {"totalResults": 3, "resultsPerPage": 2, "vulnerabilities": [1, 2]},
             {"totalResults": 3, "resultsPerPage": 1, "vulnerabilities": [3]},
         ]
-        replies = iter([(200, json.dumps(x).encode()) for x in pages])
+        replies = iter([(200, json.dumps(x).encode(), {}) for x in pages])
         with mock.patch.object(rc, "fetch", side_effect=lambda *a, **k: next(replies)):
-            out = nvd_window.fetch_all({"keywordSearch": "x"}, pause=0)
+            with mock.patch.object(rc, "polite_sleep"):
+                out = nvd_window.fetch_all({"keywordSearch": "x"}, pause=0)
         self.assertEqual(out, [1, 2, 3])
+
+    def test_429_json_is_retried_not_accepted(self):
+        empty = {"totalResults": 0, "resultsPerPage": 0, "vulnerabilities": []}
+        ok = {"totalResults": 1, "resultsPerPage": 1, "vulnerabilities": [{"id": "CVE-1"}]}
+        replies = [
+            (429, json.dumps(empty).encode(), {"Retry-After": "2"}),
+            (200, json.dumps(ok).encode(), {}),
+        ]
+        waits = []
+        with mock.patch.object(rc, "fetch", side_effect=replies):
+            with mock.patch.object(rc, "polite_sleep", side_effect=lambda s: waits.append(s)):
+                out = nvd_window.fetch_all({"keywordSearch": "x"}, pause=7, retries=4)
+        self.assertEqual(out, [{"id": "CVE-1"}])
+        self.assertGreaterEqual(waits[0], 7)
+
+    def test_retry_after_is_capped_and_not_below_backoff(self):
+        self.assertEqual(nvd_window.retry_wait({"Retry-After": "2"}, 0, 7), 7)
+        self.assertEqual(nvd_window.retry_wait({"Retry-After": "20"}, 0, 7), 20)
+        self.assertEqual(nvd_window.retry_wait({"Retry-After": "120"}, 0, 7), 60)
+        self.assertEqual(nvd_window.retry_wait({}, 1, 7), 14)
+
+    def test_other_non_200_fails_immediately(self):
+        with mock.patch.object(rc, "fetch", return_value=(404, b'{"error":1}', {})):
+            with mock.patch.object(rc, "polite_sleep"):
+                with self.assertRaises(rc.FetchError) as ctx:
+                    nvd_window.fetch_all({"keywordSearch": "x"}, pause=0, retries=4)
+        self.assertIn("404", str(ctx.exception))
+
+    def test_retries_exhausted_on_429(self):
+        with mock.patch.object(rc, "fetch", return_value=(429, b"{}", {"Retry-After": "1"})):
+            with mock.patch.object(rc, "polite_sleep"):
+                with self.assertRaises(rc.FetchError):
+                    nvd_window.fetch_all({"keywordSearch": "x"}, pause=0, retries=2)
 
 
 class KevTests(unittest.TestCase):
@@ -116,10 +225,12 @@ class WpOrgTests(unittest.TestCase):
 
 
 class LinkcheckTests(unittest.TestCase):
-    def test_extracts_html_markdown_and_bare_links(self):
+    def test_extracts_href_and_markdown_but_not_bare_urls(self):
         text = '<a href="https://a.example/x?a=1&amp;b=2">a</a> [b](https://b.example/y) see https://c.example/z.'
-        self.assertEqual(linkcheck.extract_links(text),
-                         ["https://a.example/x?a=1&b=2", "https://b.example/y", "https://c.example/z"])
+        self.assertEqual(
+            linkcheck.extract_links(text),
+            ["https://a.example/x?a=1&b=2", "https://b.example/y"],
+        )
 
     def test_challenge_links_are_kept_not_dead(self):
         self.assertEqual(linkcheck.classify(202, 0, "")[0], "bot_challenge")
@@ -133,9 +244,48 @@ class LinkcheckTests(unittest.TestCase):
 
     def test_private_hosts_skipped(self):
         opener = mock.Mock()
-        r = linkcheck.check("http://127.0.0.1/x", opener, 5)
+        r = linkcheck.check("http://127.0.0.1/x", opener, 5, rc.DNS_OFF)
         self.assertEqual(r["verdict"], "skipped")
         opener.open.assert_not_called()
+
+    def test_alternate_loopback_literal_is_skipped(self):
+        opener = mock.Mock()
+        r = linkcheck.check("http://2130706433/x", opener, 5, rc.DNS_OFF)
+        self.assertEqual(r["verdict"], "skipped")
+        opener.open.assert_not_called()
+
+    def test_redirect_to_alternate_loopback_is_refused(self):
+        handler = linkcheck.PublicOnlyRedirect()
+        handler.dns = rc.DNS_OFF
+        req = urllib.request.Request("https://example.com/a")
+        with self.assertRaises(urllib.error.URLError):
+            handler.redirect_request(req, None, 302, "Found", {}, "https://127.1/secret")
+        with self.assertRaises(urllib.error.URLError):
+            handler.redirect_request(req, None, 302, "Found", {}, "https://2130706433/secret")
+
+    def test_userinfo_is_skipped_and_redacted(self):
+        opener = mock.Mock()
+        r = linkcheck.check("https://user:token@example.com/path", opener, 5, rc.DNS_OFF)
+        self.assertEqual(r["verdict"], "skipped")
+        self.assertEqual(r["url"], "https://example.com/path")
+        self.assertNotIn("token", json.dumps(r))
+        self.assertNotIn("user", r["url"])
+        opener.open.assert_not_called()
+
+    def test_redirect_with_userinfo_is_refused(self):
+        handler = linkcheck.PublicOnlyRedirect()
+        handler.dns = rc.DNS_OFF
+        req = urllib.request.Request("https://example.com/a")
+        with self.assertRaises(urllib.error.URLError) as ctx:
+            handler.redirect_request(req, None, 302, "Found", {}, "https://user:token@example.com/b")
+        self.assertIn("credentials", str(ctx.exception).lower())
+
+    def test_redact_url_strips_userinfo_only(self):
+        self.assertEqual(
+            linkcheck.redact_url("https://user:token@example.com:8443/p?q=1"),
+            "https://example.com:8443/p?q=1",
+        )
+        self.assertEqual(linkcheck.redact_url("https://example.com/p"), "https://example.com/p")
 
 
 class StyleTests(unittest.TestCase):
