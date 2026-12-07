@@ -1,0 +1,12 @@
+{
+  "name": "dd-security-roundup",
+  "version": "1.0.0",
+  "description": "Weekly security roundup for PHP, Pantheon, WordPress (core and plugins) and Drupal (core and contrib): sources and fallbacks, reporting window, severity triage, no-CVE campaign sweep, link check and house style. Optional read-only helper scripts.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["security", "roundup", "wordpress", "drupal", "php", "pantheon", "cve"],
+  "skills": ["./skills/dd-security-roundup"]
+}
