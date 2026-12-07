@@ -5,7 +5,7 @@ description: Only Sten Forge uses this skill; other assistants skip it. Runbook 
 license: MIT
 metadata:
     author: Sten Forge (ldnddev.com)
-    version: 1.0.1
+    version: 1.1.1
 ---
 
 # dd-godot-device-gate — dd_airraid perf and device gate
@@ -38,16 +38,22 @@ It does not replace `godot-gdscript-headless-testing` (headless unit tests and C
 - **Logs stay on the box and his PC.** Never upload logs, screenshots or results anywhere public. Remove the temp folders afterwards.
 - **Debug keystore only.** Phone builds use the Godot editor's debug keystore (`--export-debug`). Never touch release keystores, the Play service account, or any `*_KEYSTORE_*`/`*_TOKEN` values, and never print them.
 - **Change nothing on the devices beyond the test.** Record each setting you touch, and restore it.
-- **Locked means stop.** If a phone shows the lock screen, stop that phone, restore it and report. Never try to unlock it, never retry blind, never work around it.
+- **Locked means stop.** Check `isKeyguardShowing=false` before each step. If a phone locks, stop that phone, restore it and report. Never try to unlock it, never retry, never work around it.
+- **Play Protect: don't tap.** If a Play Protect dialog appears, stop and report right away so Jared can deal with it. Do not dismiss or accept it.
+- **stayon is 15, never usb.** Restore `stay_on_while_plugged_in` to 15. Never run `svc power stayon usb`.
+- **Reinstall the base APK after a visit.** Don't leave the head (or probe) APK installed. Reinstall the base APK (e.g. 1165) with `adb install -r -d`.
+- **Saves and files.** Back up only files that already exist before the visit, and restore and check them with `cmp`. Delete test-created files by exact path. Compare the post-visit file list with `LC_ALL=C comm` against the pre-visit list. Never create `campaign_2d.cfg`; leave his saves alone.
+- **Probe hooks stay uncommitted.** When a visit needs targets alive, use an uncommitted no-fire probe (plus god-mode if the run must reach late shot windows). Hooks are never committed or pushed, use the debug keystore only, and live only in that APK and its launch args.
+- **dd-2 power and inhibit.** Confirm AC first. Run on the performance profile, then restore balanced. Keep the display awake only through `systemd-inhibit`. Kill by PID only (never `pkill`). Copy logs back to the box and sha-check them, then remove the temp folders.
 - **Report either way**, with numbers. For any failure or slowdown, include a proposed fix. Only Jared merges.
-- **Wait with the agent's await tool, not `sleep` in the shell.** Long runs go in the background (`nohup … &`) and are polled.
+- **Wait with the agent's await tool, not `sleep` in the shell.** Long runs go under `systemd-inhibit` and are polled by PID.
 - No device serials, hostnames or account values in anything committed or public. Use placeholders such as `<serial-8pro>`.
 
 ## Part 1 — Live A/B on Jared's PC
 
 ### Why the PC decides
 
-The box (shared, software-rendered under xvfb) is too noisy to settle a 10% call. In 2c the box showed load averages up to 37, freezes of 6–18 s, and the *base* build alone swinging 12–15% between sessions. The same commits on Jared's PC came in at ×0.999–×1.023. Treat a box A/B as advisory: it catches gross regressions (draw-call jumps, node growth, stalls); the PC run decides the 10% rule.
+The box (shared, software-rendered under xvfb) is too noisy to settle a 10% call. In 2c the box showed load averages up to 37, freezes of 6–18 s, and the *base* build alone swinging 12–15% between sessions. The same commits on Jared's PC came in at ×0.999–×1.023. Treat a box A/B as advisory: it catches gross regressions (draw-call jumps, node growth, stalls). The box `frame_gate` absolute p99 is also advisory under box load; the dd-2 A/B decides both the 33 ms bar and the 10% rule.
 
 ### Package (built on the box, under 100 MiB)
 
@@ -88,15 +94,17 @@ Record the tar's size and sha256; check the sha256 again after the copy.
 | Freezes | no frame ≥ 1 s |
 | Node growth after warm-up | 0 in every head run |
 
-`frame_gate.py` prints `FRAME_GATE_AB_OK` or the failing check. Report each scenario's avg and p99 ratio, the worst head frame and the draw counts (base → head). A draw-count rise is expected when a PR adds visible layers; say what added them.
+`frame_gate.py` prints `FRAME_GATE_AB_OK` or the failing check. Report each scenario's avg and p99 ratio, the worst head frame and the draw counts (base → head). A draw-count rise is expected when a PR adds visible layers; say what added them. A box `frame_gate` that fails the absolute 33 ms p99 under box load is advisory; only the dd-2 A/B decides.
 
 ### Commands (in order)
 
-1. Copy the tar from the box to `~/<gate-temp>/` on his PC; check the sha256.
-2. `cd ~/<gate-temp> && tar xf <gate>.tar && (LIVE_DISPLAY=1 nohup bash ./run_gate_jared.sh > run.out 2>&1 &)`
-3. Poll `run.out` for `GATE_DONE` (about 13 minutes for 4 scenarios × 3 rounds × 2 builds).
-4. Copy `logs.tgz` back to the box; check the sha256 on both ends.
-5. `bash ~/<gate-temp>/run_gate_jared.sh cleanup` and confirm the temp folder and the A/B worktree are gone, and that his repo is unchanged.
+1. Confirm AC is connected. Note the current power profile, set it to performance, and plan to restore balanced afterwards.
+2. Copy the tar from the box to `~/<gate-temp>/` on his PC; check the sha256.
+3. `cd ~/<gate-temp> && tar xf <gate>.tar && systemd-inhibit --what=idle:sleep --who="Sten Forge" --why="dd_airraid PC A/B on the live display" --mode=block -- bash ./run-inhibited.sh` (or the equivalent `LIVE_DISPLAY=1` wrapper). Keep the display awake only through `systemd-inhibit`. Record the inhibitor PID and kill only that PID if you must stop the run.
+4. Poll the run log for `GATE_DONE` (about 13 minutes for 4 scenarios × 3 rounds × 2 builds).
+5. Copy `logs.tgz` back to the box; sha-check it on both ends.
+6. `bash ~/<gate-temp>/run_gate_jared.sh cleanup` and confirm the temp folder and the A/B worktree are gone, and that his repo is unchanged.
+7. Restore the balanced power profile and confirm it.
 
 Dry-run the whole package on the box first, in a fake `HOME` holding a clone of his main, with short overrides (`AB_ROUNDS=2 AB_SECONDS=5`) and the `cleanup` mode.
 
@@ -107,7 +115,7 @@ Dry-run the whole package on the box first, in a fake `HOME` holding a clone of 
 - **Three debug-keystore APKs:**
   - **probe**: the head plus a debug-only probe scene and log lines (stack, surface and view captures, extra input-probe lines). Never committed; built from a scratch worktree.
   - **base**: the last merged build, for reference frames.
-  - **head**: the PR head. Installed last, so it stays on the phone for Jared's playtest.
+  - **head**: the PR head, used for the check only. After the visit, reinstall the base APK (e.g. 1165) with `adb install -r -d`. Do not leave the head or probe APK installed.
 - **versionCode ordering** follows install order (probe < base < head, all above anything already installed), so each `adb install -r` upgrades in place. Never uninstall: that wipes app data and settings.
 - Verify the signer with `apksigner verify --print-certs`: it must be the debug certificate, the same one as earlier phases.
 - A `.sha256` file for each APK; the run script checks them before touching a device.
@@ -120,22 +128,31 @@ The driver takes `SPECS="<name>:<serial>:<model> …"` for the phones Jared name
 
 ### Wake and lock handling (before every step)
 
-1. Record `stay_on_while_plugged_in`, `screen_off_timeout`, the installed version and the app's `args.txt`.
-2. `svc power stayon usb`, then `input keyevent KEYCODE_WAKEUP` (repeat until `dumpsys power` shows `mWakefulness=Awake`).
-3. Read `dumpsys window` → it must show `isKeyguardShowing=false`. Anything else (`true`, or no such line) → `LOCKED before <step>`: restore, write `STATUS LOCKED <step>`, stop that phone. Nothing is installed if the first check fails.
-4. Repeat 2–3 before every run and touch step.
+1. Record `stay_on_while_plugged_in`, `screen_off_timeout`, the installed version and the app's `args.txt`. Back up only files that already exist; do not create placeholders to back up.
+2. `input keyevent KEYCODE_WAKEUP` (repeat until `dumpsys power` shows `mWakefulness=Awake`). Never run `svc power stayon usb`. Leave `stay_on_while_plugged_in` at 15.
+3. Read `dumpsys window` → it must show `isKeyguardShowing=false`. Anything else (`true`, or no such line) → `LOCKED before <step>`: restore, write `STATUS LOCKED <step>`, stop that phone, and do not retry. Nothing is installed if the first check fails.
+4. If a Play Protect dialog appears, do not tap it. Stop and report right away.
+5. Repeat the wake and keyguard check before every run and touch step.
 
-If a phone was locked at the first try and Jared then unlocks it, run **only that phone** again (`SPECS` with just it) into a **separate output folder** (the driver clears its output folder at start, which would wipe the other phone's run). Report that the first attempt was marked LOCKED.
+A later visit of only that phone, into a **separate output folder**, happens only if Jared says so after the lock or Play Protect stop is reported.
 
 ### Steps per phone
 
 1. **Probe build:** stack captures, surface captures, the 8 view goldens, then the look runs (a scripted sortie with one screenshot each), then touch runs on the probe (FIRE hold, auto-fire with no FIRE touch, and any per-phase control, e.g. BOMB with `bombs=1` to reach 0).
 2. **Base build:** 3 × 60 s scripted frame runs (reference).
 3. **Head build:** the same 3 × 60 s frame runs, then touch runs (default and `auto_fire=1`).
-4. **Restore:** force-stop, write `args.txt` back to `touch_probe=1 log=0 auto_fire=1`, set `stay_on_while_plugged_in` back to `15`, and log before and after values. The head build stays installed.
+4. **Restore:** force-stop, write `args.txt` back to `touch_probe=1 log=0` (boot to title; do not create `campaign_2d.cfg`), set `stay_on_while_plugged_in` back to `15`, and log before and after values. Reinstall the base APK (e.g. 1165) with `adb install -r -d`. Restore pre-visit files and `cmp` them. Delete test-created files by exact path. Compare the file list with `LC_ALL=C comm` against the pre-visit list.
 5. Tar the results (`r<phase>.tar`), print its sha256 and per-phone `STATUS`.
 
 Then copy the results tar to the box, remove the temp folder on his PC, and run the analyzer on the box.
+
+### Shot windows (8 Pro)
+
+The 8 Pro's logcat comes back empty, so do not plan shot times from logcat. Plan shot windows from mission time: **mission time = shot wall time − 4.2 s** (measured). Check those windows first with a box run at both 100 lp/s and about 110 lp/s, so the road, trucks, shadows or other timed targets are actually in frame when the phone visit runs.
+
+### No-fire and other probes
+
+When shots need targets to stay alive, use an uncommitted no-fire probe. Add god-mode only if the run must reach late windows (for example a second top-up). Probe hooks stay uncommitted and are never pushed. Builds use the debug keystore only. The hooks live only in that APK and its launch args.
 
 ### Pass rules
 
@@ -148,7 +165,7 @@ Then copy the results tar to the box, remove the temp folder on his PC, and run 
 - **Per-phase controls** (2c BOMB as the example): one `bomb_dropped` per tap, the count goes down from the `bombs=N` start, and the badge shows the new count right after the drop (0 when empty).
 - **Gesture exclusion:** status `android`, rects set and read back equal to the layout's count (3 in Phase 2).
 - **Home-swipe watch:** 0 samples where the focused window was not the game during touch runs.
-- **Restore line** shows stayon 15 and the restored `args.txt`.
+- **Restore line** shows stayon 15, the restored `args.txt` (`touch_probe=1 log=0`), the base APK reinstalled (e.g. 1165), `cmp` clean on restored files, test files gone by exact path, and `LC_ALL=C comm` matching the pre-visit file list. `campaign_2d.cfg` was not created.
 
 ## Known artifacts (not failures, but always reported)
 
@@ -163,7 +180,7 @@ Report straight away, pass or fail:
 
 - A/B: per scenario avg and p99 ratio, worst head frame, draws, and the verdict line.
 - Per phone: frame p99 (and vs base), frames over 100 ms, touch x/y, per-phase control results, gesture readback, pixels, and any LOCKED status.
-- Cleanup: his repo before and after, temp folders removed, device settings restored, which build is left installed.
+- Cleanup: his repo before and after, temp folders removed, sha-checked logs on the box, device settings restored (stayon 15), base APK reinstalled, file-list `comm` and `cmp` proof, and that dd-2 was returned to the balanced profile.
 - Where the logs are on the box.
 
 If every gate passes, mark the PR ready for review (no merge), with the numbers in the PR body. If anything fails, leave it as a draft and propose a fix.

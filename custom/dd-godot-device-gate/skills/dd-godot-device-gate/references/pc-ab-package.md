@@ -2,6 +2,8 @@
 
 Reference outline of the run script and shim used for the dd_airraid 2b and 2c gates. The real script is generated per PR on the box with that PR's SHAs. This is documentation, not a file to run. Placeholders are in `<angle brackets>`.
 
+On dd-2: confirm AC first; switch to the performance profile and restore balanced afterwards; keep the display awake only through `systemd-inhibit --what=idle:sleep` (record that PID and kill only by PID); copy `logs.tgz` back to the box and sha-check it, then run `cleanup` so the temp folder and `/tmp/frame-gate-ab-base-<sha8>` are gone. The box `frame_gate` absolute p99 is advisory under box load; the dd-2 A/B decides.
+
 ## Building the package on the box
 
 ```bash
@@ -30,6 +32,8 @@ exec "$@"
 #!/bin/bash
 # A/B ONLY: no --record, no baseline reset, no push. Nothing outside $D except frame_gate's own
 # /tmp/frame-gate-ab-base-<sha8> worktree (removed by frame_gate, and by cleanup).
+# Start this script under systemd-inhibit (idle:sleep, mode=block). Kill by that PID only.
+# Log power profile and AC at the start; the operator restores balanced after cleanup.
 set -u
 D="$HOME/<gate-temp>"; R="$D/repo"; L="$D/logs"; SRC="$HOME/Projects/dd_airraid"
 HEAD_SHA=<pr-head-full-sha>; BASE=<last-merged-sha>; MAIN=<his-main-sha>

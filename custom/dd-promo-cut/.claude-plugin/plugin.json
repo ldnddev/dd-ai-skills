@@ -1,0 +1,12 @@
+{
+  "name": "dd-promo-cut",
+  "version": "1.0.0",
+  "description": "Captioned ldnddev promo and explainer videos on the box: verified script, piper voiceover, faster-whisper word timings, Remotion template render with an FFmpeg-only fallback, -16 LUFS final encode and a claims-on-screen review.",
+  "author": {
+    "name": "Jared Lyvers",
+    "email": "jared@ldnddev.com"
+  },
+  "license": "MIT",
+  "keywords": ["video", "promo", "captions", "whisper", "remotion", "ffmpeg"],
+  "skills": ["./skills/dd-promo-cut"]
+}

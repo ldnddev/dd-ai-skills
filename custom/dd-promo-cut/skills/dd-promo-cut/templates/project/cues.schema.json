@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dd-promo-cut cues.json (written by scripts/make_captions.py)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["start", "end", "lines"],
+    "properties": {
+      "start": {"type": "number", "description": "cue on, seconds"},
+      "end": {"type": "number", "description": "cue off, seconds; never overlaps the next cue"},
+      "lines": {
+        "type": "array", "minItems": 1, "maxItems": 2,
+        "items": {"type": "array", "items": {
+          "type": "object", "required": ["w", "s", "e"],
+          "properties": {
+            "w": {"type": "string", "description": "word as displayed (script spelling and punctuation, corrected names)"},
+            "s": {"type": "number", "description": "Whisper word start, seconds"},
+            "e": {"type": "number", "description": "Whisper word end, seconds"}
+          }
+        }}
+      }
+    }
+  }
+}

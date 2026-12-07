@@ -1,0 +1,6 @@
+Meet dd_launcher, a minimal text home screen for Android.
+Your apps are a clean text list. Type a few letters, and the one you want is right at the top.
+Swipe right for your panel, with notes, a to-do list, and your calendar.
+Pick one of twenty-three themes, or make your own.
+No ads, no accounts, no tracking.
+dd_launcher, by ldnddev.
