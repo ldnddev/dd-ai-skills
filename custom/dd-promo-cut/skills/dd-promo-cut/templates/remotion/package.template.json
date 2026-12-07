@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
-  "description": "Remotion render template for dd-promo-cut. Copy to <project>/remotion/package.json, then npm ci or npm i --save-exact. Remotion itself is under the Remotion License, not MIT.",
+  "description": "Remotion render template for dd-promo-cut. Copy to <project>/remotion/package.json, keep the committed package-lock.json, then npm ci --ignore-scripts (or npm i --ignore-scripts --save-exact if installing without the lockfile). Remotion itself is under the Remotion License, not MIT.",
   "scripts": {
     "check": "tsc -p .",
     "still": "remotion still src/index.ts Promo stills/check.png --frame=60",
