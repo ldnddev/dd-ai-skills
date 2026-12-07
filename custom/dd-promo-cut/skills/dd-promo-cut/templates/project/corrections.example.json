@@ -1,6 +1,6 @@
 {
   "names": [
-    {"write": "dd_launcher", "heard": ["DD Launcher", "D.D. Launcher", "D D Launcher"]},
+    {"write": "LauncherApp", "heard": ["DD Launcher", "D.D. Launcher", "D D Launcher"]},
     {"write": "ldnddev", "heard": ["LD and D Dev", "LD and DDIV", "LD and DDEV", "LD&D Dev", "LB and D.Dev"]}
   ]
 }

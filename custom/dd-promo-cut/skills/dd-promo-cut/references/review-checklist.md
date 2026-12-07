@@ -12,7 +12,7 @@
       If no existing asset shows it, rewrite the line to match the screen and re-run VO, Whisper and captions.
 - [ ] Every claim is in the README, store copy or site. No performance claims, no unbuilt features, no unverified "free".
 - [ ] Caption text matches the script word for word, including punctuation (caption-check.txt CHECK list is empty or explained).
-- [ ] Product and business names exact: e.g. dd_launcher, ldnddev.
+- [ ] Product and business names exact: e.g. the product name, ldnddev.
 - [ ] Audio: -16 LUFS integrated (final_encode.sh prints it), no clipping, VO in sync with captions.
 - [ ] 1920x1080, 30 fps, H.264 yuv420p + AAC 48 kHz; length within the brief.
 

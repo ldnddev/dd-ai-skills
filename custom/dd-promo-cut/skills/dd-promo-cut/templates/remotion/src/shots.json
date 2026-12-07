@@ -11,6 +11,6 @@
     {"start": 11.35, "kind": "phones", "srcs": ["05-panel-filled.png", "08-weather-widget.png"]},
     {"start": 16.2,  "kind": "phones", "srcs": ["06-theme-grid.png", "07-theme-style.png"]},
     {"start": 19.75, "kind": "text",   "lines": ["no ads", "no accounts", "no tracking"]},
-    {"start": 22.65, "kind": "brand",  "icon": "icon-512-dark.png", "title": "dd_launcher", "subtitle": "by ldnddev"}
+    {"start": 22.65, "kind": "brand",  "icon": "icon-512-dark.png", "title": "the launcher app", "subtitle": "by ldnddev"}
   ]
 }
