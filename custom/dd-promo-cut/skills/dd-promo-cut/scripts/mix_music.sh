@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Promo audio: VO (own track, unchanged) on top of the synthesised music bed, ducked under speech.
-# Usage: bash mix_v4.sh <vo.wav> <music.wav> <out.wav> <duration_s>
+# Usage: bash mix_music.sh <vo.wav> <music.wav> <out.wav> <duration_s>
 # 1) music normalised to about -20 LUFS on its own (separate pass: loudnorm inside the sidechain graph truncated the tail)
 # 2) sidechain keyed by the VO pulls the music down about 7-9 dB while anyone speaks (music sits ~10 dB under the VO)
 # final_encode.sh then normalises the whole mix to -16 LUFS (TP -1.5).
