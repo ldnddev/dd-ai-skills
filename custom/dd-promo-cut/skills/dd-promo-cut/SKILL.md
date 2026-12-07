@@ -24,7 +24,7 @@ Box only. Install and render on the box, never on Jared's computers. Nothing is 
 - `scripts/ffmpeg_fallback.py`: FFmpeg-only cut from the same shots.json and captions.
 - `scripts/final_encode.sh`: H.264 High yuv420p + AAC, -16 LUFS, prints loudness.
 - `scripts/REQUIREMENTS.md`: versions and licenses. Scripts are mode 644; run them with `bash` or `python`.
-- `templates/remotion/`: Remotion project (components, pinned `package.template.json`, `src/shots.json` example).
+- `templates/remotion/`: Remotion project (components, pinned `package.template.json` and `package-lock.json`, `src/shots.json` example).
 - `templates/project/`: example script, TTS input, corrections and the cues schema.
 - `references/review-checklist.md`: still and full-video review.
 
@@ -76,7 +76,7 @@ Outputs: `captions.srt`, `captions.vtt`, `cues.json` (schema in `templates/proje
 
 ## 5. Remotion render (preferred)
 
-1. Copy `templates/remotion/` to `<project>/remotion/`, rename `package.template.json` to `package.json`, run `npm i --no-fund --no-audit` and `npx remotion browser ensure`.
+1. Copy `templates/remotion/` to `<project>/remotion/`, rename `package.template.json` to `package.json` (keep the committed `package-lock.json`), run `npm ci --ignore-scripts --no-fund --no-audit` and `npx remotion browser ensure`. If you must install without the lockfile, use `npm i --ignore-scripts --save-exact --no-fund --no-audit`.
 2. Put screenshots, icon, `vo.wav` and two local font files in `public/`. Copy `cues.json` into `src/`.
 3. Edit `src/shots.json`: one entry per shot with its `start` (cut points just before each VO line), `kind` (`phones`, `image`, `text`, `brand`) and assets. Use `theme` for the app's own palette (Tokyo Night by default).
 4. `npm run check`, then `npm run still` and look at it, then `npm run render`.
