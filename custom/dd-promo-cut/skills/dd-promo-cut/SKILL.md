@@ -12,7 +12,7 @@ metadata:
 
 Only Sif Reel uses this skill; other assistants skip it.
 
-A repeatable way to turn approved app assets and a short script into a clean, captioned video. Proven on the dd_launcher trial (2026-11-29): about 10 minutes from install to two finished cuts. Version 1.0.0 (updated 2026-12-06).
+A repeatable way to turn approved app assets and a short script into a clean, captioned video. Proven on the launcher app promo trial (2026-11-29): about 10 minutes from install to two finished cuts. Version 1.0.0 (updated 2026-12-06).
 
 Box only. Install and render on the box, never on Jared's computers. Nothing is posted, uploaded or sent without Jared's own approval.
 
@@ -32,7 +32,7 @@ Box only. Install and render on the box, never on Jared's computers. Nothing is 
 
 1. Write down purpose, audience, length (15-30 s promo, up to 60 s explainer) and frame (16:9 1920x1080 unless the brief says otherwise).
 2. Collect existing, approved assets only: store screenshots, feature graphic, icon, site screenshots. Prefer sets that are already blurred for privacy.
-3. Claims check. Every line of the script must be backed by the README, store copy, site or code. No performance claims, no customer results, no unbuilt features, no "free" unless verified. Follow the app's own wording rules (for dd_launcher: "Games (Pairs and Chimp)", never "memory games").
+3. Claims check. Every line of the script must be backed by the README, store copy, site or code. No performance claims, no customer results, no unbuilt features, no "free" unless verified. Follow the app's own wording rules (for the launcher app: "Games (Pairs and Chimp)", never "memory games").
 4. Map each line to a shot that shows it. If a line has no existing asset, list it as a blocked shot in the report and rewrite or drop the line. Never fake a screen or generate UI.
 5. Script: casual, friendly, professional, few em-dashes. Keep `script.txt` (display spelling) and `tts-input.txt` (phonetic: "D D Launcher", "L D N D dev").
 
