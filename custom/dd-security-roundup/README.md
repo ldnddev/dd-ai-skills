@@ -22,7 +22,7 @@ For other agents, copy `skills/dd-security-roundup/` (SKILL.md and `scripts/`) i
 - `skills/dd-security-roundup/scripts/nvd_window.py`: NVD 2.0 query for a window
 - `skills/dd-security-roundup/scripts/kev_window.py`: CISA KEV filter by date added, keyword or CVE
 - `skills/dd-security-roundup/scripts/wp_org_lookup.py`: WordPress.org install counts, versions, closed status
-- `skills/dd-security-roundup/scripts/linkcheck.py`: link check that keeps bot-challenge links
+- `skills/dd-security-roundup/scripts/linkcheck.py`: link check that keeps bot-challenge links and skips WPScan (terms)
 - `skills/dd-security-roundup/scripts/style_check.py`: em and en dash check
 - `skills/dd-security-roundup/scripts/test_roundup_scripts.py`: offline tests (no network)
 - `skills/dd-security-roundup/scripts/REQUIREMENTS.md`: runtime notes
