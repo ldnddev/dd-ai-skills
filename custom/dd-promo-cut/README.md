@@ -18,7 +18,7 @@ For other agents, copy `skills/dd-promo-cut/` (SKILL.md, `scripts/`, `templates/
 ## Files
 
 - `skills/dd-promo-cut/SKILL.md` — the runbook
-- `skills/dd-promo-cut/scripts/` — `make_vo.sh`, `transcribe.py`, `make_captions.py`, `ffmpeg_fallback.py`, `final_encode.sh`, `REQUIREMENTS.md` (mode 644)
+- `skills/dd-promo-cut/scripts/` — `make_vo.sh`, `transcribe.py`, `make_captions.py`, `ffmpeg_fallback.py`, `final_encode.sh`, `contact_sheet.py`, `find_drop.py`, `det_check.py`, `REQUIREMENTS.md` (mode 644)
 - `skills/dd-promo-cut/templates/remotion/` — Remotion project: `src/` components, `shots.json` example, pinned `package.template.json` and `package-lock.json`
 - `skills/dd-promo-cut/templates/project/` — example script, TTS input, corrections and `cues.schema.json`
 - `skills/dd-promo-cut/references/review-checklist.md` — stills and full-video review
