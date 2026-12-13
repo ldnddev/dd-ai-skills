@@ -9,7 +9,7 @@ Custom Claude Code plugin marketplace by [ldnddev](https://ldnddev.com). Single 
 | [dd-crawl](custom/dd-crawl-audit/) | `dd-crawl` | Whole-site URL map and HTTP fate (404s, redirects, chrome) | — | Leif Oracle |
 | [dd-designmd](custom/dd-designmd/) | `dd-designmd` | Semantic design system from URL → `{domain}-design.md` + tokens | — | Vor Loom |
 | [dd-a11y](custom/dd-a11y-audit/) | `dd-a11y` | WCAG 2.2 accessibility audit (Playwright + axe-core), single + multi-page | npm | Vor Loom |
-| [dd-blogs](custom/dd-blogs/) | `dd-blogs` | ldnddev brand-tone blog copywriting + deliverables | — | Freyja Quill (pending a dd_siteforge rewrite) |
+| [dd-blogs](custom/dd-blogs/) | `dd-blogs` | Blog post copy and page fields for ldnddev.com (dd_siteforge). Docs only | — | Freyja Quill |
 | [dd-framework](custom/dd-framework/) | `dd-framework` | ldnddev Framework component authoring (`dd-hero`, `dd-card`, etc.) | — | Sten Forge |
 | [dd-seo](custom/dd-seo-audit/) | `dd-seo` | SEO audits: on-page, technical, content, schema, GEO/AEO (not a speed or crawl product) | python | Leif Oracle |
 | [dd-vreg](custom/dd-vreg-audit/) | `dd-vreg` | Two-site screenshot diff reporter (Playwright + pixelmatch) | npm | Vor Loom |
@@ -59,7 +59,6 @@ Each plugin ships its own `install.sh` for Codex CLI. Run from the plugin's dire
 
 ```bash
 bash custom/dd-a11y-audit/install.sh    # → ~/.codex/skills/dd-a11y/
-bash custom/dd-blogs/install.sh         # → ~/.codex/skills/dd-blogs/
 bash custom/dd-framework/install.sh     # → ~/.codex/skills/dd-framework/
 bash custom/dd-seo-audit/install.sh          # → ~/.codex/skills/dd-seo/
 bash custom/dd-vreg-audit/install.sh         # → ~/.codex/skills/dd-vreg/
@@ -87,7 +86,7 @@ dd-ai-skills/
     │   ├── scripts/, templates/, package.json
     │   ├── install.sh                 ← Codex install path
     │   └── README.md
-    ├── dd-blogs/                      ← (same pattern)
+    ├── dd-blogs/                      ← docs only, no install.sh
     ├── dd-framework/
     ├── dd-seo-audit/
     ├── dd-vreg-audit/

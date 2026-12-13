@@ -1,7 +1,7 @@
 {
   "name": "dd-blogs",
-  "version": "2.2.1",
-  "description": "ldnddev brand-tone blog generator \u2014 guided Q&A intake, mandatory research, draft review, full index.html + hero + social + sitemap output.",
+  "version": "3.0.0",
+  "description": "Copy workflow for ldnddev.com blog posts built with dd_siteforge. Fact-checked, voice-checked draft in the page fields dd_siteforge consumes, plus optional social posts. Draft only.",
   "license": "MIT",
   "author": {
     "name": "Jared Lyvers",
@@ -10,7 +10,7 @@
   "keywords": [
     "blog",
     "copywriting",
-    "seo",
+    "dd_siteforge",
     "ldnddev"
   ],
   "skills": [

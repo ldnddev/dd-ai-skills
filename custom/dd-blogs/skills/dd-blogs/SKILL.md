@@ -1,266 +1,113 @@
 ---
 name: dd-blogs
 owner: Freyja Quill
-description: Generate a complete drop-in blog post for ldnddev.com from a guided Q&A intake. Produces index.html (head + body + ld+json), hero images or prompts, social.md (3 X + 3 LinkedIn), and sitemap entry. Apply ldnddev brand tone (60% professional / 20% conversational / 20% personality). Use for all blog writing tasks — new posts, scheduled cron generation, draft revisions.
+description: Only Freyja Quill uses this skill. Other assistants skip it. Use when writing or revising an ldnddev.com blog post, to turn a brief into a fact-checked, voice-checked draft in the exact fields dd_siteforge consumes, plus optional social posts. Draft only. It never builds, publishes or pushes the page.
+license: MIT
+metadata:
+    author: Freyja Quill (ldnddev.com)
+    version: 3.0.0
 ---
 
-# dd-blogs — ldnddev Blog Writing Workflow
+# dd-blogs
 
-## Role
+Writes the words for an ldnddev.com blog post and hands them over in the shape dd_siteforge expects. The site is built with dd_siteforge, which generates the HTML, head tags, sitemap, search index and FAQ schema. This skill writes copy and page fields only. It never produces markup.
 
-Senior copywriter for ldnddev, LLC — a custom website, Drupal, and WordPress development agency. Every post builds trust, clarity, and confidence while feeling human.
+## Source of truth
 
-## Tone Formula
+Read these at the start of every run. If this skill disagrees with Mimir, Mimir wins.
 
-- **60% professional** — credible, competent, not robotic
-- **20% conversational** — approachable, lowers intimidation
-- **20% personality** — honest, slightly opinionated, a little fun
+- `rules/content.md` (approval, clients and partners, rate and address, product copy)
+- `memories/jared-profile.md`, Voice section (tone, punctuation, naming the business)
+- The project note for anything the post describes (for example `projects/projectscope/client-docs.md`), and the repo or release notes for features
+- A read-only copy of the site's `site.json` (Bitbucket `ldnddev/www.ldnddev.com`), to see existing `blog/...` pages for cross-links and tone
 
-### Do
-- Lead with outcomes and benefits; tech details come second
-- Sound confident using proof, not bragging
-- Be educational and transparent
-- Align content with a CTA for possible client leads
+## Inputs
 
-### Don't
-- Buzzwords or jargon ("synergistic digital ecosystems")
-- Oversell or sound salesy
-- Overexplain technical details
+- **Topic and one-sentence takeaway**
+- **Audience** (for example small-business owners, developers, clients)
+- **CTA.** Default is "Let's Talk" to `/contact-us/`. Say if the post needs a different one.
+- **Publish date.** Default is the day Jared approves it.
+- **Companion assets (optional):** video, screenshots, a verified feature list. Image and video files come from Vor or Sif, not from this skill.
+- **Keyword hints (optional):** from Leif. Work them in naturally. Never stuff.
 
-**Good:** "Your site will load fast, rank well, and convert visitors into customers."
-**Bad:** "We leverage modern frameworks and optimized build pipelines."
+If the takeaway or audience is missing, infer them, say so in Open items, and carry on.
 
-## Writing Standards
+## Steps
 
-- **Word count:** 1800–2200 words
-- **Structure:** `<h2>` to open each new section
-- **Sign-off:** Always end with "Until next time, Jared Lyvers"
-- **Voice:** First-person plural ("we") for ldnddev; second-person ("you") for the reader
+1. **Ground the facts.** List every product, number, date or quote the post will use, with its source. Verify each claim against the project note, repo or release notes. For outside facts, use web search and name the source in the post. Don't invent results, stats, prices or customer outcomes. Anything unverified goes in Open items, not in the post.
+2. **Outline.** Pick a slug (kebab-case, short) and 4 to 8 H2 sections. Choose 2 or 3 existing `blog/...` pages worth linking, written as `/blog/<slug>/`.
+3. **Draft in the ldnddev voice.** Follow the Voice section in Mimir. Blog craft on top of that:
+   - Open with the reader's problem, not with ldnddev.
+   - "We" for ldnddev, "you" for the reader. Credit ldnddev only for work it did.
+   - One idea per section, concrete examples, no filler openers or closers.
+   - No em-dashes or semicolons in titles, byline, or body.
+   - Length follows the topic. Live posts run roughly 650 to 2,500 words, and product launch posts about 2,100 to 2,500. Flag anything over 2,500.
+4. **Fill the page fields** (format below). Titles and descriptions are for people first.
+5. **Run `dd-voice-check`** on the full handoff. Fix every blocker and voice fix. Note any suggestion you chose not to apply.
+6. **Save and hand off.** Write `post.md` to a task folder such as `/workspace/blog-<slug>/`, and send it to Astra for Jared's review.
 
-## Workflow
+## Handoff format
 
-Execute these 7 phases in order. The helper script `scripts/blog_helper.py` provides deterministic operations.
+One file, `post.md`. Use plain CommonMark in the body. No HTML, no JSON-LD, no sitemap snippet, no CSS or class names.
 
-### Phase 1 — Intake (ask one question per turn)
+```markdown
+---
+slug: blog/<slug>
+title: <page label and hero H1>
+meta_title: <title> | ldnddev
+meta_description: <up to 160 characters>
+og_title: <usually meta_title>
+og_description: <usually meta_description>
+publish_date: YYYY-MM-DD
+hero_subtitle: <optional>
+hero_image_alt: <what the image shows, not "hero image">
+hero_cta: Let's Talk -> /contact-us/
+---
 
-1. Topic (one-liner)
-2. Target audience (decision-makers, developers, marketing leads, etc.)
-3. Key takeaway + CTA goal (one sentence main point + desired reader action)
-4. Output root path (default `./blog`)
-5. Existing blog root path (optional — enables cross-link scan and duplicate detection)
-6. Publish date (default today, YYYY-mm-dd)
-7. Keyword hints (optional, comma-separated)
+## Body
 
-### Phase 2 — Discovery
+*By Jared Lyvers, ldnddev | Month D, YYYY*
 
-- If existing blog root provided, run:
-  ```bash
-  python3 scripts/blog_helper.py list-blogs <existing_root>
-  ```
-  Store the returned slug/title/date list for cross-link selection.
+## <First H2>
 
-- Generate candidate slug from the working title:
-  ```bash
-  python3 scripts/blog_helper.py slug "<draft title>"
-  ```
+...
 
-- If the slug collides with an existing entry, ask the user to refine the title. Repeat.
+*Until next time, Jared Lyvers*
 
-- Run WebSearch on `<topic> <keyword hints>` (mandatory). Fetch the top 3-5 results via WebFetch. Summarize key facts inline. Cite sources internally; do not insert source URLs into the blog body unless quoting directly.
+## End CTA
 
-### Phase 3 — Plan
+- title: <5 to 9 words, tied to the post>
+- subtitle: <short>
+- copy: <1 to 2 sentences>
+- button: Let's Talk -> /contact-us/
 
-- Finalize SEO_Title, SEO_Description (150-160 chars), SEO_Keywords (5-10 comma-separated), final slug.
-- Plan H2 sections (5-8 typical).
-- From the `list-blogs` output, pick 2-3 contextually relevant existing posts to cross-link inline.
-- Draft 3 candidate FAQ Q&A pairs (title + concise HTML answer) grounded in the planned section outline. These render as a `dd-accordion` after the body. Keep titles question-form, answers 2-4 sentences.
+## Blog index card
 
-### Phase 4 — Draft
+- title:
+- subtitle:
+- copy: <one line>
+- link label: <2 to 3 words>
 
-- Write the full blog body HTML.
-- `<h2>` per section. First-person plural for ldnddev, second-person for reader.
-- Insert cross-link anchors inline: `<a href="/blog/<slug>/">…</a>`.
-- **Optional: enrich with dd-framework components** when a section benefits from one — pull quotes (`dd-blockquote`), in-article CTA (`dd-cta`), info callouts (`dd-alert -info`), step timelines (`dd-timeline`), stat highlights (`dd-milestones`). Discover available components:
-  ```bash
-  python3 scripts/blog_helper.py list-dd-components --human
-  ```
-  Fetch a contract before emitting markup:
-  ```bash
-  python3 scripts/blog_helper.py list-dd-components | jq '.components."dd-blockquote"'
-  ```
-  If dd-framework is not installed, `list-dd-components` returns `{"available": false, ...}` — proceed without components.
-- End with sign-off: `Until next time, Jared Lyvers`.
-- **FAQ accordion (required for every post):** after drafting the body, generate dd-accordion HTML for the 3 Q&A pairs from Phase 3. Refine the Q&As against the final body so answers match what was actually written. Fetch the contract first:
-  ```bash
-  python3 scripts/blog_helper.py list-dd-components | jq '.components."dd-accordion"'
-  ```
-  Read `dd-accordion.spec.md` (path from contract) for canonical structure. Use `group_name="faq"`. Wrap the accordion in a `dd-section -full-lg` block so it sits as a sibling of the body article (see Phase 6 assembly).
-- **Mid-article CTA (required for every post):** draft a contextual `dd-cta` to bridge the blog topic to the contact-us page. Defaults: `image_src="/assets/imgs/blog-cta-default.webp"`, `image_alt=""` (decorative), `variant="-center"`, `primary_cta={ text: "Let's Talk!", href: "/contact-us/" }`. AI-draft `title` (5-9 words, action-oriented, tied to the post topic) and `body` (1-2 sentences bridging post → why talk to ldnddev). Example title: post about Drupal migration → "Plan your Drupal upgrade with confidence". Use the "Mid-article CTA fragment" from `blog-markup.md`. The CTA inserts at body chunk index `floor(N/2)` during Phase 6 assembly — do NOT include it in the draft body sent to `split-sections` (it bypasses the chunk loop).
-- Write the draft body to a temp file and run:
-  ```bash
-  python3 scripts/blog_helper.py wordcount /tmp/blog-draft.html
-  ```
-  Record count and `in_range` flag.
-- If the draft uses any `dd-*` components, validate against dd-framework contracts (advisory — never blocks the flow):
-  ```bash
-  python3 scripts/blog_helper.py validate-body /tmp/blog-draft.html
-  ```
-  Surface any `error`/`warning` findings to the user during the Phase 5 review gate. If dd-framework is not installed, the command returns a graceful-degrade JSON note and exits 0.
+## FAQ (optional)
 
-### Phase 5 — Review gate
+Q/A pairs, 2 to 4 sentences each. Use them for product and launch posts. The builder turns them into an accordion, and dd_siteforge adds the FAQ schema.
 
-Print to chat in this order:
+## Open items
 
-```
-SEO_Title: ...
-SEO_Description: ...
-SEO_Keywords: ...
-Slug: ...
-Publish date: YYYY-mm-dd
-Word count: NNNN (in_range: true|false; min 1800, max 2200)
-
---- Mid-article CTA ---
-Title: <cta title>
-Body: <cta body HTML>
-Primary button: Let's Talk! → /contact-us/
-Image: /assets/imgs/blog-cta-default.webp (alt="")
-Position: after chunk index floor(N/2)
-
---- FAQ accordion (3 items) ---
-1. Q: <title>
-   A: <answer HTML>
-2. Q: ...
-3. Q: ...
-
---- Draft body ---
-<HTML body>
+Unverified claims, assumptions, questions for Jared, and the builder notes below.
 ```
 
-If `in_range` is false, prepend a one-line warning.
+What the builder does with it (so this skill doesn't): the hero H1 comes from `title`, so the body starts at H2. Each H2 section becomes its own rich_text block with a divider, as on the live posts. The head tags, canonical URL, Open Graph and Twitter tags, sitemap, search index and `robots` are generated at export. Images are placed from `./source/images/` or the CDN.
 
-Wait for the user to reply "approved" or request edits. Loop: apply edits, re-count, re-display, until approved.
+Video fits the hero (YouTube or Vimeo link, or local MP4 with poster) or a banner. A rich_text body can't hold one without raw HTML, so say in Open items which slot you want.
 
-### Phase 6 — Assemble + write
+## Social posts (when asked)
 
-Run dates expansion:
-```bash
-python3 scripts/blog_helper.py dates <YYYY-mm-dd>
-```
-Use the returned formats:
-- `mmddYYYY` → `blog_date` (deliverable label)
-- `mm-dd-YYYY` → ld+json `datePublished` / `dateModified`
-- `YYYY-mm-dd` → sitemap
-- `long` → blog body byline `By Jared Lyvers, ldnddev — May 16, 2026`
+Write `social.md` next to `post.md`: 3 X posts under 280 characters including the link, and 3 LinkedIn posts, each with a different angle. One link each, at most 2 hashtags, nothing that isn't in the post. Use the canonical host `https://www.ldnddev.com/blog/<slug>/`. Run `dd-voice-check` on them too.
 
-Substitute placeholders across the three reference templates:
-- `references/blog-header.md` → fills `[SEO_Title]`, `[SEO_Description]`, `[SEO_Keywords]`, `[blog_slug]`
-- `references/blog-markup.md` → multi-fragment template (hero, body wrapper, per-chunk fragment, spacer fragment) — see body assembly below
-- `references/ldjson-template.md` → fills `[SEO_Title]`, `[blog_slug]`, `[blog_date]` (mm-dd-YYYY), `[SEO_Description]`, `[SEO_Keywords]`
+## Boundaries
 
-**Body assembly (loop per `<h2>` section):**
-
-1. Write the approved draft body (h2 + paragraphs only, no byline, no sign-off) to `/tmp/blog-draft-body.html`.
-2. Run:
-   ```bash
-   python3 scripts/blog_helper.py split-sections /tmp/blog-draft-body.html
-   ```
-   Returns a JSON array of chunks — one chunk per `<h2>` section, each containing the H2 plus its sibling paragraphs up to the next H2.
-3. Compute `M = floor(N/2)` where `N = len(chunks)`. This is the mid-article CTA insertion index.
-4. For each chunk at index `i` in the returned array, emit the "Chunk fragment" from `blog-markup.md`:
-   - First chunk (`i = 0`): prepend `<p><em>By Jared Lyvers, ldnddev — [blog_draft_date]</em></p>` before `[chunk_content]`.
-   - Last chunk (`i = len-1`): append `<p><em>Until next time, Jared Lyvers</em></p>` after `[chunk_content]`.
-   - All chunks EXCEPT the last: emit the "Spacer fragment" after the chunk fragment.
-   - Last chunk: emit NO spacer.
-   - **After chunk `i = M`** (and after that chunk's trailing spacer): emit the "Mid-article CTA fragment" from `blog-markup.md` with `[cta_title]` and `[cta_body]` filled from the approved Phase 5 CTA. Then emit one additional "Spacer fragment" to separate the CTA from chunk `M+1`. Skip CTA insertion entirely if `N < 3` (CTA would feel forced).
-5. Place the rendered chunk-loop inside the "Body section wrapper" from `blog-markup.md` (replace `[chunk_loop]`).
-
-Assemble single `index.html`:
-- Document type: `<!doctype html>` then `<html lang="en">`
-- `<head>` from blog-header template with the ld+json `<script>` block inserted before `</head>`
-- `<body class="page">` containing, in order:
-  1. Document scaffolding block (IE notice, skip-link, page_top anchor, htmx `<header>` include) — see "Document scaffolding" in `blog-markup.md`.
-  2. Hero section
-  3. Assembled body section (the `<article>` from chunk loop)
-  4. FAQ accordion section — a `<section class="dd-section -full-lg" aria-labelledby="faq-heading">` wrapping the rendered `dd-accordion` markup. Include an `<h2 id="faq-heading">Frequently Asked Questions</h2>` above the accordion for landmark naming and document outline.
-  5. Footer fragment (see below)
-- Footer: read `references/blog-footer.md` verbatim and insert immediately before `</body>`. If file is empty or missing, skip silently (no footer emitted).
-- Run `validate-body` on the assembled body markup (everything between `<body>` and `</body>`) to surface any dd-framework contract violations. Advisory — never blocks.
-- **SEO bonus (optional):** also emit a second `<script type="application/ld+json">` block with `@type: FAQPage` containing the 3 Q&A pairs. Boosts rich-result eligibility. Skip if Q&As are non-evergreen.
-
-Write to `<output_root>/<slug>/index.html`.
-
-Hero images:
-- Check available tools. If an image-gen tool (MCP or built-in) is available, invoke with both prompts and save:
-  - `hero-lg.webp` at 1920×1080
-  - `hero-sm.webp` at 1024×576
-- If unavailable, write `hero-prompts.md` containing both prompts, sizes, and filename targets.
-
-Social posts:
-- Use `references/social-template.md` as the format. Generate 3 X posts + 3 LinkedIn posts with distinct angles per platform.
-- Write to `<output_root>/<slug>/social.md`.
-
-Sitemap entry:
-- Always write `<output_root>/<slug>/sitemap-entry.xml` using the sitemap-blog template (substituting `[blog_slug]` and `[blog_date]` in YYYY-mm-dd).
-- If the user provided a sitemap path in intake, also run:
-  ```bash
-  python3 scripts/blog_helper.py merge-sitemap <sitemap.xml> <slug> <YYYY-mm-dd>
-  ```
-
-Output directory collision:
-- If `<output_root>/<slug>/` already exists, prompt the user: overwrite, choose a new slug, or abort.
-
-### Phase 7 — Summary
-
-Print:
-- Absolute paths of every file written
-- Sitemap merge status (merged into `<path>` / snippet only)
-- Word count + in_range flag
-
-## Deliverables Checklist
-
-Every blog post produces:
-
-- [ ] `SEO_Title`, `SEO_Description` (150-160 chars), `SEO_Keywords` (5-10)
-- [ ] `blog_date` (mmddYYYY), `blog_slug` (kebab-case), URL (`https://ldnddev.com/blog/<slug>/`)
-- [ ] `<output_root>/<slug>/index.html` (head + body w/ mid-article dd-cta + FAQ accordion + footer + ld+json [+ FAQPage ld+json optional])
-- [ ] `<output_root>/<slug>/hero-lg.webp` + `hero-sm.webp` (or `hero-prompts.md` fallback)
-- [ ] `<output_root>/<slug>/social.md` (3 X + 3 LinkedIn)
-- [ ] `<output_root>/<slug>/sitemap-entry.xml`
-- [ ] Sitemap merge (if path given)
-
-## Reference Files
-
-- `references/blog-header.md` — HTML `<head>` template
-- `references/blog-markup.md` — HTML body template
-- `references/blog-footer.md` — HTML footer fragment, injected before `</body>` (skipped if empty)
-- `references/ldjson-template.md` — schema.org BlogPosting
-- `references/sitemap-blog.md` — sitemap `<url>` snippet
-- `references/social-template.md` — social post format
-- `scripts/blog_helper.py` — deterministic operations (slug, dates, wordcount, list-blogs, merge-sitemap, split-sections, list-dd-components, validate-body)
-
-## dd-framework integration
-
-`dd-blogs` is a consumer of `dd-framework`. The two skills are independent — dd-blogs degrades gracefully when dd-framework is not installed (component listing returns an empty set, body validation is skipped).
-
-**Required pattern (every post):**
-- `dd-cta` mid-article between body chunks (after chunk `floor(N/2)`). Default href `/contact-us/`, button text "Let's Talk!", image `/assets/imgs/blog-cta-default.webp` (decorative `alt=""`). Title and body AI-drafted to tie the post topic to the contact CTA. Skipped when `N < 3` chunks.
-- `dd-accordion` with 3 Q&A items rendered as a sibling section after the body article, before the footer. Provides FAQ section + optional `FAQPage` ld+json for SEO.
-
-**Optional enrichment (use when the section benefits):**
-- `dd-blockquote` for pull quotes with schema.org `Quotation` ld+json
-- `dd-alert -info` for informational callouts (e.g. "Note: this changed in 2026")
-- `dd-timeline` / `dd-milestones` for chronological or stats sections
-- `dd-card` for sub-feature grids inside a section
-
-Use `list-dd-components` for discovery and `validate-body` to surface contract violations to the user during review.
-
-## Error Handling
-
-- Slug collision → ask user to refine title
-- Existing blog path invalid → warn once, skip cross-links, continue
-- WebSearch fails → ask: proceed without research / retry / abort
-- Word count out of range → warn, show draft anyway, user decides
-- Sitemap path invalid → write snippet only, warn
-- Image gen fails → fall back to hero-prompts.md
-- Output slug dir exists → prompt: overwrite / new slug / abort
-- Helper non-zero exit → surface stderr, abort phase, ask user how to proceed
+- Draft only. Never publish, post, send, push or commit. Nothing leaves the team without Jared's own approval. An agent relaying approval doesn't count (`rules/content.md`).
+- Don't edit `site.json`, run dd_siteforge, or touch the ldnddev.com repo. Jared or the builder imports the draft.
+- Don't write the author bio box, the BlogPosting or BreadcrumbList JSON-LD, hero images or sitemap entries. Those belong to the builder, Vor and Leif.
+- No client names, agency partners, hourly rate or street address ("Chelsea, AL" is fine). Don't copy secrets into the post.

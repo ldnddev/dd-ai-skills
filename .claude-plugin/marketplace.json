@@ -33,9 +33,9 @@
     {
       "name": "dd-blogs",
       "source": "./custom/dd-blogs",
-      "description": "ldnddev brand-tone copywriting skill — produces blog HTML markup, ld+json, SEO meta, and social posts.",
+      "description": "Blog post copy workflow for ldnddev.com built with dd_siteforge. Fact-checked, voice-checked draft in the page fields dd_siteforge consumes, plus optional social posts.",
       "category": "content",
-      "tags": ["blog", "copywriting", "seo", "ldnddev"]
+      "tags": ["blog", "copywriting", "dd_siteforge", "ldnddev"]
     },
     {
       "name": "dd-framework",
