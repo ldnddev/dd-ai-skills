@@ -61,6 +61,8 @@ og_description: <usually meta_description>
 publish_date: YYYY-MM-DD
 hero_subtitle: <optional>
 hero_image_alt: <what the image shows, not "hero image">
+hero_image_lg: <1920x1080 file for the post hero, subject on the right, left half clear>
+hero_image_sm: <1024x576 file for the /blog/ index card, composed full frame>
 hero_cta: Let's Talk -> /contact-us/
 ---
 
@@ -87,6 +89,8 @@ hero_cta: Let's Talk -> /contact-us/
 - subtitle:
 - copy: <one line>
 - link label: <2 to 3 words>
+- image: hero_image_sm
+- image alt: <what the card image shows>
 
 ## FAQ (optional)
 
@@ -98,6 +102,13 @@ Unverified claims, assumptions, questions for Jared, and the builder notes below
 ```
 
 What the builder does with it (so this skill doesn't): the hero H1 comes from `title`, so the body starts at H2. Each H2 section becomes its own rich_text block with a divider, as on the live posts. The head tags, canonical URL, Open Graph and Twitter tags, sitemap, search index and `robots` are generated at export. Images are placed from `./source/images/` or the CDN.
+
+Hero images are made by Vor, not by this skill. Each post needs two, and they are composed differently:
+
+- `hero_image_lg` is 1920x1080. It is the post hero. The H1 card overlays the left half, so keep the subject on the right and the left half clear.
+- `hero_image_sm` is 1024x576. It is the `/blog/` index card image. It is composed separately as a full-frame image, not a downscale of `-lg`, and has no empty left half.
+
+Name both files in the frontmatter when they exist. If either is missing, say so in Open items.
 
 Video fits the hero (YouTube or Vimeo link, or local MP4 with poster) or a banner. A rich_text body can't hold one without raw HTML, so say in Open items which slot you want.
 
