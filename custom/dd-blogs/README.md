@@ -1,79 +1,33 @@
-# dd-blogs — ldnddev Blog Generator Skill
+# dd-blogs
 
-Guided blog generator for ldnddev.com. Walks you through a 7-phase workflow — intake, research, plan, draft, review, assemble, summary — and produces a drop-in blog directory.
+Owner: Freyja Quill. Only Freyja Quill uses this skill. Other assistants skip it.
 
-## Install — Claude Code plugin
+Copy workflow for ldnddev.com blog posts. The site is built with dd_siteforge, which generates the HTML, head tags, sitemap, search index and FAQ schema. This skill writes the words and the page fields dd_siteforge consumes, and nothing else. It never builds, publishes, pushes or commits.
+
+**Documentation only.** No scripts, hooks, `install.sh`, `package.json` or network calls.
+
+## Install - Claude Code plugin
 
 ```bash
 /plugin marketplace add ldnddev/dd-ai-skills
 /plugin install dd-blogs@dd-skills
 ```
 
-## Install — Codex skill
+For other agents, copy `skills/dd-blogs/` (SKILL.md) into the skill library. There is no `install.sh`, because nothing needs to run.
 
-`bash install.sh` from this directory. See [root README](../../README.md#codex-install-legacy) for context.
+## What it produces
 
-## Trigger phrases
+A single `post.md` handoff: page fields (slug, titles, description, Open Graph, hero alt text), a CommonMark body with the byline and sign-off, end CTA copy, blog index card copy, optional FAQ, and an Open items list. Optional `social.md` with 3 X posts and 3 LinkedIn posts. Every draft passes `dd-voice-check` before handoff.
 
-- "write a blog post about <topic>"
-- "draft an ldnddev blog on <topic>"
-- "revise this blog draft" (paste draft)
-- Weekly cron blog generation
+## Not in this skill
 
-## Workflow
+HTML, JSON-LD (BlogPosting and BreadcrumbList stay with the builder for now), sitemap entries, hero images, the author box and publish steps.
 
-1. **Intake** — Skill asks: topic, audience, takeaway + CTA, output path, existing blog root, publish date, keywords
-2. **Discovery** — Lists existing blogs, runs WebSearch + WebFetch for grounding
-3. **Plan** — Locks SEO meta, slug, H2 outline, cross-link targets
-4. **Draft** — Writes blog body, validates word count (1800–2200)
-5. **Review gate** — You approve or edit; loop until approved
-6. **Assemble** — Writes index.html, hero images (or prompts), social.md, sitemap entry
-7. **Summary** — Prints all written paths + merge status
+## Files
 
-## Per-blog output
+- `skills/dd-blogs/SKILL.md` - the workflow
 
-```
-<output_root>/<slug>/
-├── index.html         # full HTML doc (head + body + ld+json)
-├── hero-lg.webp       # or hero-prompts.md fallback
-├── hero-sm.webp
-├── social.md          # 3 X + 3 LinkedIn posts
-└── sitemap-entry.xml  # also merged into site sitemap if path given
-```
+## Version history
 
-## Layout
-
-```
-dd-blogs/
-├── .claude-plugin/plugin.json
-├── install.sh
-└── skills/dd-blogs/
-    ├── SKILL.md
-    ├── scripts/
-    │   ├── blog_helper.py
-    │   └── test_blog_helper.py
-    └── references/
-        ├── blog-header.md
-        ├── blog-markup.md
-        ├── ldjson-template.md
-        ├── sitemap-blog.md
-        └── social-template.md
-```
-
-## Tone formula
-
-60% professional / 20% conversational / 20% personality. Sign-off: "Until next time, Jared Lyvers". Word count: 1800–2200.
-
-## Helper CLI
-
-`scripts/blog_helper.py` provides deterministic ops the skill calls during the workflow:
-
-| Subcommand | Purpose |
-|---|---|
-| `slug "<title>"` | kebab-case slug |
-| `dates YYYY-mm-dd` | JSON: 4 date formats (mmddYYYY, mm-dd-YYYY, YYYY-mm-dd, long) |
-| `wordcount <file>` | JSON: count, in_range, min, max |
-| `list-blogs <root>` | JSON: existing blogs (slug, title, date, path) |
-| `merge-sitemap <sitemap.xml> <slug> <YYYY-mm-dd>` | inserts `<url>` sorted, idempotent, creates .bak |
-
-Run tests: `cd skills/dd-blogs/scripts && python -m pytest test_blog_helper.py -v`
+- **3.0.0** - Rewritten for dd_siteforge. Removed the HTML templates, JSON-LD and sitemap output, `blog_helper.py`, `install.sh` and the dd-framework component steps. FAQ is optional and length follows the topic.
+- 2.x - Standalone `index.html` generator.
